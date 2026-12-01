@@ -1204,7 +1204,7 @@ function geom(pc, officeLine, orient) {
   const p = paperDims(orient);
   const ms = (parseFloat(pc.marginSide) || 25.4) * 72 / 25.4;
   const ruleTop = officeLine ? 139 : 127;
-  const bodyTop = ruleTop + 17;
+  const bodyTop = ruleTop + 5;   // text starts just below the letterhead line
   const bodyH = p.h - bodyTop - FOOT_CLEAR;
   // page 2 onward: no letterhead, text starts one inch from the top; the footer stays
   const contTop = 72;
@@ -1320,7 +1320,13 @@ function filterStyle(st, tag, align) {
       case 'line-height':
         if (/^[\d.]+%$/.test(v)) { const n = parseFloat(v) / 100; if (n >= 0.7 && n <= 3) out.push('line-height:' + n); }
         else if (/^[\d.]+$/.test(v)) { const n = parseFloat(v); if (n >= 0.7 && n <= 3) out.push('line-height:' + n); }
-        else { pt = toPt(v); if (pt && pt >= 6 && pt <= 72) out.push('line-height:' + pt + 'pt'); }
+        else {
+          // a fixed line height ("Exactly" in Word) becomes a multiple of the text size, never less than single
+          // spacing, so large text cannot rise above its line into the letterhead or the line before it
+          pt = toPt(v);
+          const fs = toPt(decl['font-size'] || '') || parseFloat(S.boot.page.bodySize) || 11;
+          if (pt && pt >= 6 && pt <= 72) out.push('line-height:' + Math.min(3, Math.max(1, pt / fs)).toFixed(2).replace(/\.?0+$/, ''));
+        }
         break;
       case 'color': if (/^(#[0-9a-f]{3,8}|rgba?\([\d,\s.%]+\)|red|blue|navy|green|maroon|gray|grey|purple|teal|olive)$/i.test(v) && !/^(#000(000)?|rgb\(0,\s*0,\s*0\))$/i.test(v)) out.push('color:' + v); break;
       case 'background': case 'background-color': if (/^(#[0-9a-f]{3,8}|rgba?\([\d,\s.%]+\)|yellow|lime|aqua|silver|cyan)$/i.test(v) && !/^(#fff(fff)?|white|transparent|rgba?\(255,\s*255,\s*255)/i.test(v)) out.push('background-color:' + v); break;
