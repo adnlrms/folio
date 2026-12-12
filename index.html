@@ -688,6 +688,10 @@ dialog.wide { max-width: min(980px, calc(100vw - 16px)); }
 .sheet.cert.cert-portrait .cert-sigs.pinned { left: 54pt; right: 54pt; }
 .sheet.cert.border-ribbon .cert-sigs.pinned { left: 84pt; }
 .sheet.cert .cert-body .cert-sigs { margin-top: 18pt; }
+.sheet.cert .cert-body.sig-center { display: flex; flex-direction: column; }
+.sheet.cert .cert-body.sig-center > * { flex: none; }
+.sheet.cert .cert-body .cert-sigs.at-center { margin-top: auto; padding-top: 18pt; }
+.cert-sigs.at-center .sg-row { justify-content: center; gap: 36pt; }
 .cert-sigs .sg-row { display: flex; justify-content: space-evenly; gap: 16pt; }
 .cert-sigs.arr-center .sg-row { justify-content: center; }
 .cert-sigs.arr-left .sg-row { justify-content: flex-start; }
@@ -1655,6 +1659,10 @@ function splitText(el, body, wrap, cut) {
   b.style.textIndent = '0';
   b.style.marginTop = '0';
   a.style.marginBottom = '0';
+  // a justified paragraph that carries on to the next page keeps its last line on this page justified, as in Word
+  let al = el.style.textAlign;
+  if (!al && el.isConnected) al = getComputedStyle(el).textAlign;
+  if (/justify/.test(al || '')) a.style.textAlignLast = 'justify';
   return [a, b];
 }
 function splitList(list, body) {
@@ -1737,8 +1745,28 @@ function splitTable(tbl, body) {
   const head = tbl.tHead;
   const extras = Array.from(tbl.children).filter((c) => c.tagName === 'COLGROUP' || c.tagName === 'COL');
   const rows = Array.from(tbl.rows).filter((r) => r.parentNode.tagName !== 'THEAD');
+  // every page's part of the table keeps the column widths of the whole table, as in Word and in the editor
+  // (left to itself, each part would size its columns to its own text and wrap it differently)
+  if (!tbl.hasAttribute('data-colw') && !extras.length && rows.length && !tbl.querySelector('[colspan]:not([colspan="1"]),[rowspan]:not([rowspan="1"])')) {
+    const full = tbl.cloneNode(true);
+    body.appendChild(full);
+    const fr = Array.from(full.rows).filter((r) => r.parentNode.tagName !== 'THEAD');
+    const widest = fr.reduce((m, r) => (r.cells.length > m.cells.length ? r : m), fr[0]);
+    const ws = Array.from(widest.cells).map((c) => c.getBoundingClientRect().width);
+    const tw = full.getBoundingClientRect().width;
+    const k = full.offsetWidth ? tw / full.offsetWidth : 1;
+    body.removeChild(full);
+    if (ws.length && fr.every((r) => r.cells.length === ws.length)) tbl.setAttribute('data-colw', (full.offsetWidth) + ':' + ws.map((x) => (x / k).toFixed(3)).join(','));
+  }
+  const colw = (tbl.getAttribute('data-colw') || '').split(':');
   const make = (arr) => {
     const t = tbl.cloneNode(false);
+    if (colw[1]) {
+      t.style.tableLayout = 'fixed'; t.style.width = colw[0] + 'px';
+      const cg = document.createElement('colgroup');
+      colw[1].split(',').forEach((x) => { const c = document.createElement('col'); c.style.width = x + 'px'; cg.appendChild(c); });
+      t.appendChild(cg);
+    }
     extras.forEach((x) => t.appendChild(x.cloneNode(true)));
     if (head) t.appendChild(head.cloneNode(true));
     const tb = document.createElement('tbody');
@@ -3025,7 +3053,16 @@ function wordTop(el, w) {
     const re = /\S+/g;
     let m;
     while ((m = re.exec(t.nodeValue))) {
-      if (idx === w) { range.setStart(t, m.index); range.setEnd(t, m.index + m[0].length); const r = range.getClientRects()[0]; return r ? r.top : null; }
+      if (idx === w) {
+        range.setStart(t, m.index); range.setEnd(t, m.index + m[0].length);
+        const r = range.getClientRects()[0];
+        if (!r) return null;
+        // the top of the word's line (its glyphs can stand taller than the line with single or tighter spacing)
+        const box = el.closest('.doc-body') || el;
+        const sc = box.offsetWidth ? box.getBoundingClientRect().width / box.offsetWidth : 1;   // the zoom of the page view
+        const lh = parseFloat(getComputedStyle(t.parentNode).lineHeight) * sc;
+        return lh > 0 ? r.top + (r.height - lh) / 2 : r.top;
+      }
       idx++;
     }
   }
@@ -4455,7 +4492,7 @@ function cleanDesign(x) {
     accent: color(x.accent, d.accent), nameFont: font(x.nameFont, d.nameFont), nameSize: Math.min(72, Math.max(14, Number(x.nameSize) || d.nameSize)),
     nameColor: color(x.nameColor, d.nameColor), bodyFont: font(x.bodyFont, d.bodyFont),
     signatories: Array.isArray(x.signatories) ? x.signatories.slice(0, 6).map((g) => ({ label: txt(g && g.label), name: txt(g && g.name), position: txt(g && g.position), sig: safeImg(g && g.sig) })) : d.signatories,
-    sigArr: pick(x.sigArr, ['row', 'pyramid', 'center', 'left', 'right'], d.sigArr), sigPos: pick(x.sigPos, ['bottom', 'after'], d.sigPos),
+    sigArr: pick(x.sigArr, ['row', 'pyramid', 'center', 'left', 'right'], d.sigArr), sigPos: pick(x.sigPos, ['bottom', 'center', 'after'], d.sigPos),
     sigLine: x.sigLine == null ? d.sigLine : !!x.sigLine, sigCaps: x.sigCaps == null ? d.sigCaps : !!x.sigCaps
   };
 }
@@ -4603,7 +4640,7 @@ function buildCertSheet(o) {
     logos += box('beside-qr', 'right:' + (qr0 + qs + 8) + 'pt;bottom:' + qb + 'pt;height:' + qs + 'pt', qrRow, Math.min(sz, qs));
   }
   const sg = sigBlock(d, o.merge);
-  const pinned = sg.html && d.sigPos !== 'after';
+  const pinned = sg.html && d.sigPos !== 'after' && d.sigPos !== 'center';
   const sigB = bottom;
   if (pinned) bottom += sg.rows * sg.rowH + 6;
   const el = document.createElement('div');
@@ -4632,7 +4669,11 @@ function buildCertSheet(o) {
   const baseL = d.border === 'ribbon' ? 84 : portrait ? 54 : 66, baseR = portrait ? 54 : 66;
   if (padL > baseL) body.style.left = padL + 'pt';
   if (padR > baseR) body.style.right = padR + 'pt';
-  if (sg.html && !pinned) body.insertAdjacentHTML('beforeend', sg.html);
+  if (sg.html && !pinned) {
+    // "bottom center": the signatories follow the text and sit at the foot of the text area, grouped in the middle
+    if (d.sigPos === 'center') { body.classList.add('sig-center'); body.insertAdjacentHTML('beforeend', sg.html.replace('class="cert-sigs', 'class="cert-sigs at-center')); }
+    else body.insertAdjacentHTML('beforeend', sg.html);
+  }
   return el;
 }
 /** Shrinks long names to one line, then scales the whole text block down if it is taller than its space. Returns the text scale. */
@@ -4823,7 +4864,7 @@ function renderCerts() {
       '<button type="button" class="btn sm" id="sigAdd" style="justify-self:start">' + icon('plus') + 'Add signatory</button>' +
       '<div class="grid2">' +
         '<label class="field"><span>Arrangement</span><select class="select" data-d="sigArr">' + [['row', 'Side by side'], ['pyramid', 'Two rows'], ['center', 'Stacked, centered'], ['left', 'Stacked, left'], ['right', 'Stacked, right']].map((x) => opt(x[0], x[1], d.sigArr)).join('') + '</select></label>' +
-        '<label class="field"><span>Placement</span><select class="select" data-d="sigPos">' + [['bottom', 'Near the bottom'], ['after', 'Right after the text']].map((x) => opt(x[0], x[1], d.sigPos)).join('') + '</select></label>' +
+        '<label class="field"><span>Placement</span><select class="select" data-d="sigPos">' + [['bottom', 'Near the bottom'], ['center', 'Bottom center, after the text'], ['after', 'Right after the text']].map((x) => opt(x[0], x[1], d.sigPos)).join('') + '</select></label>' +
       '</div>' +
       '<label class="switch"><input type="checkbox" data-dc="sigLine"' + (d.sigLine ? ' checked' : '') + '> Signature line above names</label>' +
       '<label class="switch"><input type="checkbox" data-dc="sigCaps"' + (d.sigCaps ? ' checked' : '') + '> Names in capital letters</label>' +
