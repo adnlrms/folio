@@ -6,7 +6,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#1c3768">
 <!-- GitHub Pages: paste your Apps Script web app address (ends in /exec) between the quotes below. -->
-<meta name="doctrack-api" content="https://script.google.com/macros/s/AKfycbwT-jk_hwkkTUz4a2Fofn-56Uf7LSaMV24hoe7KWBa_SzYlYYVrUnSfEvlo5xavUHm3/exec">
+<meta name="doctrack-api" content="https://script.google.com/macros/s/AKfycbw-jrGF5CJo0S4cZBg6GJmXgNyYOUD01YXMFlja_NTr5OQB0Ejbv_o2B-mFsjKlLPbq/exec">
 <title>DocTrack</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -552,6 +552,21 @@ dialog.wide { max-width: min(980px, calc(100vw - 16px)); }
 .border-none .cframe { display: none; }
 .sheet.cert .cert-head { position: absolute; top: 36pt; left: 0; right: 0; height: 126pt; }
 .sheet.cert .cert-head.seal-only { height: 60pt; }
+.hrs-wrap { max-height: 46vh; overflow: auto; border: 1px solid var(--rule); border-radius: 8px; }
+.hrs-table { width: 100%; border-collapse: collapse; font-size: 13px; }
+.hrs-table th, .hrs-table td { padding: 6px 10px; border-bottom: 1px solid var(--rule); text-align: left; vertical-align: middle; }
+.hrs-table th { position: sticky; top: 0; background: var(--surface-2); font-weight: 600; }
+.hrs-table td:last-child { width: 110px; }
+.hrs-table .input.sm { height: 32px; padding: 4px 8px; width: 96px; }
+.hrs-table tr.hl td { background: var(--manila-soft); }
+.field .opt { font-weight: 400; opacity: .7; text-transform: none; letter-spacing: 0; }
+.sheet.cert .cert-hrule { position: absolute; left: 66pt; right: 66pt; height: 0; border-top: .9pt solid var(--accent); z-index: 1; }
+.sheet.cert.cert-portrait .cert-hrule { left: 54pt; right: 54pt; }
+.sheet.cert.border-ribbon .cert-hrule { left: 84pt; }
+.sheet.cert .cert-hrule.hr-thick { border-top-width: 2.4pt; }
+.sheet.cert .cert-hrule.hr-double { border-top: 3pt double var(--accent); }
+.sheet.cert .cert-hrule.hr-thickthin { border-top: 2.4pt solid var(--accent); }
+.sheet.cert .cert-hrule.hr-thickthin::after { content: ''; position: absolute; left: 0; right: 0; top: 1.6pt; border-top: .7pt solid var(--accent); }
 .sheet.cert .doc-body.cert-body { top: var(--c-top); bottom: 92pt; left: 66pt; right: 66pt; height: auto; text-align: center; }
 .sheet.cert.cert-portrait .doc-body.cert-body { left: 54pt; right: 54pt; }
 .sheet.cert.border-ribbon .doc-body.cert-body { left: 84pt; }
@@ -862,6 +877,7 @@ dialog.wide { max-width: min(980px, calc(100vw - 16px)); }
     <symbol id="i-brace" viewBox="0 0 24 24"><path d="M8 4c-2 0-3 1-3 3v2c0 1.5-1 3-2 3 1 0 2 1.5 2 3v2c0 2 1 3 3 3M16 4c2 0 3 1 3 3v2c0 1.5 1 3 2 3-1 0-2 1.5-2 3v2c0 2-1 3-3 3"/></symbol>
     <symbol id="i-land" viewBox="0 0 24 24"><rect x="2" y="5" width="20" height="14" rx="2"/><path d="M6 10h12M8 14h8"/></symbol>
     <symbol id="i-image" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="2"/><circle cx="9" cy="10" r="2"/><path d="m21 17-5-5-9 8"/></symbol>
+    <symbol id="i-clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></symbol>
     <symbol id="i-award" viewBox="0 0 24 24"><circle cx="12" cy="9" r="6"/><path d="m8.5 14-1.5 8 5-3 5 3-1.5-8"/></symbol>
     <symbol id="i-list" viewBox="0 0 24 24"><path d="M8 6h13M8 12h13M8 18h13M3 6h1M3 12h1M3 18h1"/></symbol>
     <symbol id="i-gridv" viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="9" rx="1"/><rect x="14" y="3" width="7" height="9" rx="1"/><rect x="3" y="15" width="7" height="6" rx="1"/><rect x="14" y="15" width="7" height="6" rx="1"/></symbol>
@@ -994,7 +1010,9 @@ const FONTS = {
   Caladea: { label: 'Cambria', css: "'Caladea', Cambria, Georgia, serif" },
   Gelasio: { label: 'Georgia', css: "'Gelasio', Georgia, serif" },
   // URW Bookman: the free twin of Bookman Old Style (same letter widths), loaded so text breaks the same on every device
-  'Bookman Old Style': { label: 'Bookman Old Style', css: "'URW Bookman', 'Bookman Old Style', Bookman, 'TeX Gyre Bonum', serif" }
+  'Bookman Old Style': { label: 'Bookman Old Style', css: "'URW Bookman', 'Bookman Old Style', Bookman, 'TeX Gyre Bonum', serif" },
+  // Old English Text MT comes with Microsoft Office; where it is not installed, the close blackletter UnifrakturMaguntia is used
+  'Old English Text MT': { label: 'Old English Text MT', css: "'Old English Text MT', 'UnifrakturMaguntia', serif" }
 };
 /* Fonts that are not on Google Fonts, served from a pinned CDN package */
 const CDN_FONTS = {
@@ -1004,9 +1022,9 @@ const CDN_FONTS = {
     faces: [['URWBookman-Light', 400, 'normal'], ['URWBookman-LightItalic', 400, 'italic'], ['URWBookman-Demi', 700, 'normal'], ['URWBookman-DemiItalic', 700, 'italic']]
   }
 };
-const BUNDLED = new Set(['Arimo', 'Tinos', 'Carlito', 'Caladea', 'Cinzel', 'UnifrakturMaguntia', 'IBM Plex Mono', 'Public Sans', 'Archivo']);
+const BUNDLED = new Set(['Arimo', 'Tinos', 'Carlito', 'Caladea', 'Cinzel', 'UnifrakturMaguntia', 'Old English Text MT', 'IBM Plex Mono', 'Public Sans', 'Archivo']);
 const FONT_ALIAS = [[/^(arial|helvetica|arimo)/i, 'Arimo'], [/^(times|tinos)/i, 'Tinos'], [/^(calibri|carlito)/i, 'Carlito'], [/^(cambria|caladea)/i, 'Caladea'],
-  [/^(georgia|gelasio)/i, 'Gelasio'], [/bookman|bonum/i, 'Bookman Old Style'], [/garamond/i, 'EB Garamond'], [/old english|unifraktur/i, 'UnifrakturMaguntia'], [/trajan|cinzel/i, 'Cinzel']];
+  [/^(georgia|gelasio)/i, 'Gelasio'], [/bookman|bonum/i, 'Bookman Old Style'], [/garamond/i, 'EB Garamond'], [/old english/i, 'Old English Text MT'], [/unifraktur/i, 'UnifrakturMaguntia'], [/trajan|cinzel/i, 'Cinzel']];
 const SERIFISH = /serif|bookman|baskerville|lora|merriweather|garamond|caslon|tinos|caladea|gelasio|playfair|crimson|bodoni|cormorant|spectral|domine|cinzel|unifraktur|fraktur|bitter|slab|libre|cardo|prata|alegreya|vollkorn/i;
 function fontName(n) {
   const x = String(n || '').replace(/&quot;|["']/g, '').split(',')[0].trim();
@@ -1018,12 +1036,13 @@ function fontCss(n) {
   const gen = /sans/i.test(n) ? 'sans-serif' : /mono|code/i.test(n) ? 'monospace' : SERIFISH.test(n) ? 'serif' : 'sans-serif';
   return "'" + n.replace(/'/g, '') + "', " + gen;
 }
-function fontLabel(n) { return FONTS[n] ? FONTS[n].label + ' (' + n + ')' : n; }
+function fontLabel(n) { return FONTS[n] && FONTS[n].label !== n ? FONTS[n].label + ' (' + n + ')' : n; }
 function fontList(raw) {
   raw = raw != null ? raw : ((S.boot && S.boot.page && S.boot.page.fontList) || DEFAULT_SETTINGS.fontList);
   const list = Array.from(new Set(String(raw).split(/[\n,]+/).map(fontName).filter(Boolean)));
   // always offered, also on installs whose font list was saved before it was added
   if (list.indexOf('Bookman Old Style') < 0) list.splice(Math.min(list.length, 5), 0, 'Bookman Old Style');
+  if (list.indexOf('Old English Text MT') < 0) list.push('Old English Text MT');
   return list;
 }
 const fontLoads = {};
@@ -4460,14 +4479,16 @@ function loadScript(url) {
   });
   return libLoads[url];
 }
-const CERT_FONTS = ['Great Vibes', 'Pinyon Script', 'Cinzel', 'Playfair Display', 'EB Garamond', 'Tinos', 'Arimo'];
+const CERT_FONTS = ['Great Vibes', 'Pinyon Script', 'Old English Text MT', 'Cinzel', 'Playfair Display', 'EB Garamond', 'Tinos', 'Arimo'];
 const CERT_LIMIT = 300;
+/** 24 → "24 hours", 1 → "1 hour", 7.5 → "7.5 hours" */
+function fmtHours(v) { const n = Number(v); if (!isFinite(n)) return ''; const t = String(Math.round(n * 100) / 100); return t + (n === 1 ? ' hour' : ' hours'); }
 function certDefaults() {
   return { orientation: 'landscape', border: 'classic', header: 'letterhead', brand: 'admin', bg: '', accent: (S.boot.colors && S.boot.colors.primary) || '#1c3768',
     nameFont: 'Great Vibes', nameSize: 40, nameColor: (S.boot.colors && S.boot.colors.primary) || '#1c3768', bodyFont: 'Tinos',
     signatories: [{ label: '', name: '[NAME OF SIGNATORY]', position: '[Position]', sig: '' },
       { label: '', name: '[NAME OF SIGNATORY]', position: 'Schools Division Superintendent', sig: '' }],
-    sigArr: 'row', sigPos: 'bottom', sigLine: true, sigCaps: true };
+    sigArr: 'row', sigPos: 'bottom', sigLine: true, sigCaps: true, hdrLine: 'none' };
 }
 function certDefaultHtml() {
   return '<p style="text-align:center;letter-spacing:3pt"><span style="font-family:\'Cinzel\', serif;font-size:30pt"><b>CERTIFICATE</b></span></p>' +
@@ -4493,7 +4514,8 @@ function cleanDesign(x) {
     nameColor: color(x.nameColor, d.nameColor), bodyFont: font(x.bodyFont, d.bodyFont),
     signatories: Array.isArray(x.signatories) ? x.signatories.slice(0, 6).map((g) => ({ label: txt(g && g.label), name: txt(g && g.name), position: txt(g && g.position), sig: safeImg(g && g.sig) })) : d.signatories,
     sigArr: pick(x.sigArr, ['row', 'pyramid', 'center', 'left', 'right'], d.sigArr), sigPos: pick(x.sigPos, ['bottom', 'center', 'after'], d.sigPos),
-    sigLine: x.sigLine == null ? d.sigLine : !!x.sigLine, sigCaps: x.sigCaps == null ? d.sigCaps : !!x.sigCaps
+    sigLine: x.sigLine == null ? d.sigLine : !!x.sigLine, sigCaps: x.sigCaps == null ? d.sigCaps : !!x.sigCaps,
+    hdrLine: pick(x.hdrLine, ['none', 'thin', 'thick', 'double', 'thickthin'], d.hdrLine)
   };
 }
 function certState() {
@@ -4567,7 +4589,10 @@ function buildCertSheet(o) {
   const br = d.brand === 'none' ? { logos: [], items: [], place: 'header', size: 'M', footerStyle: 'none', footerText: '' } : certBrand(o.brand);
   const portrait = d.orientation === 'portrait';
   const headH = d.header === 'letterhead' ? 126 : d.header === 'seal' ? 64 : 0;
-  let top = 40 + headH + (headH ? 8 : 20);
+  // a line under the header (optional), in the border color
+  const hrule = headH && d.hdrLine && d.hdrLine !== 'none';
+  const ruleY = 40 + headH + 2;
+  let top = 40 + headH + (headH ? 8 : 20) + (hrule ? 8 : 0);
   let bottom = 92;
   // logos: each one goes to its own place, or to the place set for all logos
   const sz = LOGO_SIZES[br.size] || 58;
@@ -4592,7 +4617,7 @@ function buildCertSheet(o) {
       const y = Math.max(40, 36 + (headH - sz) / 2 - (headH > 100 ? 18 : 0));
       logos += box('side left', 'top:' + y + 'pt', left) + (right.length ? box('side right', 'top:' + y + 'pt', right) : '');
     } else if (pl === 'top') {
-      logos += box('row', 'top:' + (headH ? 40 + headH + 4 : 40) + 'pt', L);
+      logos += box('row', 'top:' + (headH ? 40 + headH + 4 + (hrule ? 8 : 0) : 40) + 'pt', L);
       top += sz + 4;
     } else if (pl === 'corners') {
       const hv = halves(L);
@@ -4657,6 +4682,7 @@ function buildCertSheet(o) {
   } else if (d.header === 'seal') {
     head = '<div class="cert-head seal-only"><div class="lh-img lh-seal" style="top:0;background-image:url(' + lh.seal + ')"></div></div>';
   }
+  if (hrule) head += '<div class="cert-hrule hr-' + d.hdrLine + '" style="top:' + ruleY + 'pt"></div>';
   const qr = qrInFoot ? '' : o.qr
     ? '<div class="cert-qr" style="background-image:url(' + safeImg(o.qr) + ')"></div><div class="cert-code">' + h(o.code) + '</div>'
     : '<div class="cert-qr ph">QR</div><div class="cert-code" style="color:#8a93a3">' + h(o.code || 'CONTROL NO.') + '</div>';
@@ -4701,13 +4727,17 @@ function autoFitNames(sheet) {
 function certMerge(html, row, extra) {
   return String(html || '').replace(/\{\{\s*([^{}<>]+?)\s*\}\}/g, (m, k) => {
     const key = k.trim().toLowerCase();
+    // a participant's own hours (an Hours column in the list) come before the hours set for everyone
+    if (key === 'hours') { const hc = Object.keys(row || {}).filter((c) => /^\s*(hours?|hrs?|no\.? of hours|number of hours|hours rendered)\s*$/i.test(c))[0]; if (hc && String(row[hc]).trim()) return h(String(row[hc]).trim()); }
     if (extra[key] != null) return h(extra[key]);
     const col = Object.keys(row || {}).filter((c) => c.trim().toLowerCase() === key)[0];
     return col != null ? h(row[col]) : m;
   });
 }
 function certExtra(code, c) {
-  return { code: code || '', date: longDate(), title: c.title || '', office: (S.boot.offices.filter((o) => o.code === c.office)[0] || {}).name || '' };
+  const x = { code: code || '', date: longDate(), title: c.title || '', office: (S.boot.offices.filter((o) => o.code === c.office)[0] || {}).name || '' };
+  if (String(c.hours || '').trim()) x.hours = String(c.hours).trim();   // a Hours column in the list is used when this is empty
+  return x;
 }
 
 /* ---------------- recipients ---------------- */
@@ -4838,6 +4868,8 @@ function renderCerts() {
         '<label class="field"><span>Office</span><select class="select" id="cOffice">' + b.offices.map((o) => opt(o.code, o.code + ' — ' + o.name, c.office)).join('') + '</select></label>' +
         '<label class="field"><span>Prepared by</span><input class="input" id="cBy" maxlength="120" placeholder="Your name" value="' + h(c.by || store.get('by', '')) + '"></label>' +
         '<label class="field wide"><span>Training or activity title</span><textarea class="textarea" id="cTitle" rows="2" style="min-height:60px" maxlength="300" placeholder="e.g. Division Training on Contextualized Learning Resources">' + h(c.title) + '</textarea></label>' +
+        '<label class="field"><span>Hours rendered <small class="opt">optional</small></span><input class="input" id="cHours" inputmode="decimal" maxlength="8" placeholder="e.g. 24" value="' + h(c.hours || '') + '"></label>' +
+        '<p class="hint field-hint" style="grid-column:1/-1;margin:-4px 0 0">Shown when the QR code is scanned, and in the text as {{HOURS}}. A column named Hours in the recipient list gives each person their own. The admin can change hours later (Admin → Files).</p>' +
       '</div>' +
       '<h3 class="slip-sub">Recipients</h3>' +
       '<div class="rec-actions"><label class="btn sm">' + icon('grid') + 'Excel / CSV<input type="file" id="recFile" accept=".xlsx,.xls,.ods,.csv,.tsv,.txt" hidden></label>' +
@@ -4851,6 +4883,7 @@ function renderCerts() {
       '<div class="grid2">' +
         '<label class="field"><span>Border</span><select class="select" data-d="border">' + [['classic', 'Classic double'], ['gold', 'Ornate frame'], ['thin', 'Thin line'], ['ribbon', 'Side ribbon'], ['none', 'None']].map((x) => opt(x[0], x[1], d.border)).join('') + '</select></label>' +
         '<label class="field"><span>Header</span><select class="select" data-d="header">' + [['letterhead', 'Seal & letterhead'], ['seal', 'Seal only'], ['none', 'None']].map((x) => opt(x[0], x[1], d.header)).join('') + '</select></label>' +
+        '<label class="field" style="grid-column:1/-1"><span>Line below the header</span><select class="select" data-d="hdrLine"' + (d.header === 'none' ? ' disabled title="Choose a header first"' : '') + '>' + [['none', 'None'], ['thin', 'Thin line'], ['thick', 'Thick line'], ['double', 'Double line'], ['thickthin', 'Thick and thin']].map((x) => opt(x[0], x[1], d.hdrLine)).join('') + '</select></label>' +
         '<label class="field" style="grid-column:1/-1"><span>Division logos &amp; footer</span><select class="select" data-d="brand">' + [['admin', certBrand().logos.length || certBrand().footerStyle !== 'none' ? 'Show (set by admin)' : 'Show when the admin adds them'], ['none', 'Hide on this certificate']].map((x) => opt(x[0], x[1], d.brand)).join('') + '</select></label>' +
         '<label class="field"><span>Name font</span><select class="select" data-d="nameFont">' + fonts.map((f) => opt(f, fontLabel(f), d.nameFont)).join('') + '</select></label>' +
         '<label class="field"><span>Name size</span><select class="select" data-d="nameSize">' + [24, 28, 32, 36, 40, 44, 48, 54].map((x) => opt(x, x + ' pt', d.nameSize)).join('') + '</select></label>' +
@@ -4886,6 +4919,7 @@ function renderCerts() {
   if (!c.by) c.by = $('#cBy').value;
   $('#cOffice').onchange = (e) => { c.office = e.target.value; certChanged(); };
   $('#cTitle').oninput = (e) => { c.title = e.target.value; certChanged(); };
+  $('#cHours').oninput = (e) => { c.hours = e.target.value.replace(/[^0-9.,]/g, '').slice(0, 8); certChanged(); };
   $('#cBy').oninput = (e) => { c.by = e.target.value; store.set('by', c.by); certChanged(); };
   $('#recFile').onchange = (e) => { if (e.target.files[0]) readRecipientFile(e.target.files[0]); e.target.value = ''; };
   $('#recPaste').onclick = pasteRecipients;
@@ -4902,6 +4936,7 @@ function renderCerts() {
   $$('[data-or]', v).forEach((btn) => btn.addEventListener('click', () => { c.design.orientation = btn.dataset.or; certChanged(); renderCerts(); }));
   $$('[data-d]', v).forEach((el) => el.addEventListener(el.type === 'color' ? 'input' : 'change', () => {
     c.design[el.dataset.d] = el.dataset.d === 'nameSize' ? +el.value : el.value;
+    if (el.dataset.d === 'header') { const hl = $('[data-d="hdrLine"]', v); if (hl) hl.disabled = el.value === 'none'; }
     certChanged();
     if (/Font$/.test(el.dataset.d)) loadFont(el.value).then(buildCertEditor); else buildCertEditor();
   }));
@@ -5055,14 +5090,17 @@ async function generateCerts() {
   if (!navigator.onLine) return toast('Certificates need a connection to get control numbers. Your design and list are saved on this device.', true);
   const rows = c.rows.slice(0, CERT_LIMIT).filter((r) => String(r[c.nameCol] || '').trim());
   if (!rows.length) return toast('The name column "' + c.nameCol + '" is empty.', true);
+  const hcol = (c.cols || Object.keys(rows[0] || {})).filter((k) => /^\s*(hours?|hrs?|no\.? of hours|number of hours|hours rendered)\s*$/i.test(k))[0];
+  const hrsOk = (v) => v === '' || (isFinite(Number(String(v).replace(',', '.'))) && Number(String(v).replace(',', '.')) >= 0 && Number(String(v).replace(',', '.')) <= 10000);
+  if (!hrsOk(String(c.hours || '').trim())) { $('#cHours').focus(); return toast('Hours rendered must be a number, for example 24.', true); }
   const ok = await confirmBox('Make ' + rows.length + ' certificate' + (rows.length === 1 ? '' : 's') + '?',
     'Each certificate gets its own control number and QR code from ' + c.office + '. They are saved together as one PDF in Drive.' + (c.rows.length > CERT_LIMIT ? ' Only the first ' + CERT_LIMIT + ' rows are used.' : ''), 'Make certificates');
   if (!ok) return;
   const p = progressBox('Making ' + rows.length + ' certificates');
   try {
     p.set(0.02, 'Reserving ' + rows.length + ' control numbers…');
-    const res = await userApi('reserveBatch', { officeCode: c.office, title: c.title.trim(), preparedBy: c.by.trim(), orientation: c.design.orientation },
-      rows.map((r) => ({ name: r[c.nameCol] })));
+    const res = await userApi('reserveBatch', { officeCode: c.office, title: c.title.trim(), preparedBy: c.by.trim(), orientation: c.design.orientation, hours: String(c.hours || '').trim() },
+      rows.map((r) => { const hv = hcol ? String(r[hcol] == null ? '' : r[hcol]).trim() : ''; return { name: r[c.nameCol], hours: hrsOk(hv) ? hv : '' }; }));
     await certFontsReady(c);
     const dims = paperDims(c.design.orientation);
     await ensurePdfLibs();
@@ -5571,7 +5609,7 @@ function verifyCardHtml(r) {
       '<div class="vlimited">' + icon('lock') + '<span>Only the status is shown for a typed control number. <b>Scan the QR code on the document</b> to see its full details and preview.</span></div>';
   } else if (r.found) {
     rows = '<table class="vtable">' +
-      (r.isCertificate ? tr('Awarded to', '<b>' + h(r.recipient) + '</b>') + tr('Activity', h(r.subject)) : tr('Subject', h(r.subject)) + tr('Type', h(r.docType))) +
+      (r.isCertificate ? tr('Awarded to', '<b>' + h(r.recipient) + '</b>') + tr('Activity', h(r.subject)) + (r.hours != null && r.hours !== '' ? tr('Hours rendered', '<b>' + h(fmtHours(r.hours)) + '</b>') : '') : tr('Subject', h(r.subject)) + tr('Type', h(r.docType))) +
       tr('Issuing office', h(r.officeName)) + tr('Issued', h(fmtDate(r.createdAt))) +
       (r.preparedBy ? tr('Prepared by', h(r.preparedBy)) : '') + (r.isCertificate ? '' : tr('Pages', h(r.pages || '—'))) +
       (r.revision ? tr('Revision', h(r.revision) + ' · ' + h(fmtDate(r.filedAt, true))) : '') + tr('Times verified', h(r.scanCount)) + '</table>';
@@ -6170,6 +6208,8 @@ function wireFiles(panel) {
   $('#fList', panel).addEventListener('click', async (e) => {
     const pg = e.target.closest('[data-pg]');
     if (pg) { listFiles(panel, $('#flQ', panel).value, FL.offset + Number(pg.dataset.pg) * PAGE_SIZE); return; }
+    const hb = e.target.closest('[data-hrs]');
+    if (hb) { if (await editHours(hb.dataset.hrs, hb.dataset.code)) listFiles(panel, $('#flQ', panel).value, FL.offset); return; }
     const del = e.target.closest('[data-del]');
     if (!del) return;
     if (await deleteRecord(del.dataset.del)) listFiles(panel, $('#flQ', panel).value, FL.offset);
@@ -6177,6 +6217,32 @@ function wireFiles(panel) {
   listFiles(panel, '');
 }
 const FL = { offset: 0 };
+/**
+ * Admin: hours rendered for a certificate batch, for everyone and for each participant. Can be changed at any
+ * time, also after the certificates are printed: scanning the QR code shows the current value.
+ */
+async function editHours(batchId, focusCode) {
+  let st;
+  try { st = await adminApi('adminGetHours', batchId); } catch (er) { toast(errMsg(er), true); return false; }
+  const val = (v) => (v == null ? '' : String(v));
+  const rows = st.people.map((p, i) => '<tr' + (p.code === focusCode ? ' class="hl"' : '') + '><td class="mono">' + h(p.code) + '</td><td>' + h(p.recipient) + (p.status === 'VOID' ? ' <span class="chip VOID">VOID</span>' : '') + '</td>' +
+    '<td><input class="input sm" name="p' + i + '" inputmode="decimal" maxlength="8" value="' + h(val(p.own)) + '" placeholder="' + h(st.hours != null ? val(st.hours) : '—') + '" aria-label="Hours for ' + h(p.recipient) + '"></td></tr>').join('');
+  const okNum = (v) => v === '' || (isFinite(Number(v.replace(',', '.'))) && Number(v.replace(',', '.')) >= 0 && Number(v.replace(',', '.')) <= 10000);
+  const r = await openDialog({ title: 'Hours rendered', wide: true,
+    body: '<p style="margin:0;color:var(--ink-2)"><b>' + h(st.title) + '</b> · ' + st.people.length + ' certificate' + (st.people.length === 1 ? '' : 's') + '</p>' +
+      '<label class="field"><span>Hours for everyone</span><input class="input" name="all" inputmode="decimal" maxlength="8" value="' + h(val(st.hours)) + '" placeholder="e.g. 24"></label>' +
+      '<p class="hint" style="margin:0">Give a participant a different number below; leave theirs empty to use the number for everyone. Scanning any of these QR codes shows the hours right away, also on certificates already printed.</p>' +
+      '<div class="hrs-wrap"><table class="hrs-table"><thead><tr><th>Control no.</th><th>Participant</th><th>Own hours</th></tr></thead><tbody>' + rows + '</tbody></table></div>',
+    validate: (f) => { const bad = Array.from(f.querySelectorAll('input')).filter((x) => !okNum(x.value.trim()))[0]; if (bad) { bad.focus(); return 'Hours must be a number from 0 to 10000, for example 24 or 7.5.'; } return ''; },
+    onOpen: (d) => { const hl = $('tr.hl input', d); if (hl) setTimeout(() => hl.scrollIntoView({ block: 'nearest' }), 60); },
+    actions: '<button class="btn" value="cancel" formnovalidate>Cancel</button><button class="btn primary" value="ok">Save hours</button>' });
+  if (!r) return false;
+  const change = { batchId: batchId, people: [] };
+  if (String(r.data.all || '').trim() !== val(st.hours)) change.hours = String(r.data.all || '').trim();
+  st.people.forEach((p, i) => { const v = String(r.data['p' + i] || '').trim(); if (v !== val(p.own)) change.people.push({ code: p.code, hours: v }); });
+  if (!('hours' in change) && !change.people.length) return false;
+  try { await adminApi('adminSetHours', change); toast('Hours saved'); S.records.loaded = false; return true; } catch (er) { toast(errMsg(er), true); return false; }
+}
 /** Admin: deletes a record, optionally freeing its number for the next document of the same office and period. */
 async function deleteRecord(code) {
   const r = await openDialog({ title: 'Delete ' + code + '?',
@@ -6202,9 +6268,10 @@ async function listFiles(panel, text, offset) {
     if (!r.items.length && FL.offset > 0) { FL.offset = Math.max(0, FL.offset - PAGE_SIZE); r = await adminApi('adminListDocuments', { text: String(text || '').trim(), limit: PAGE_SIZE, offset: FL.offset }); }
     box.innerHTML = r.items.length ? r.items.map((d) =>
       '<div class="frow"><span class="mono fc">' + h(d.code) + '</span><span class="fs"><b>' + h(d.recipient ? d.recipient + ' — ' + d.subject : d.subject) + '</b><small>' +
-        h([d.officeCode, d.docType, fmtDate(d.createdAt), d.pages ? d.pages + ' p.' : ''].filter(Boolean).join(' · ')) + '</small></span>' +
+        h([d.officeCode, d.docType, fmtDate(d.createdAt), d.pages && !d.batchId ? d.pages + ' p.' : '', d.batchId && d.hours != null ? fmtHours(d.hours) : ''].filter(Boolean).join(' · ')) + '</small></span>' +
         '<span class="chip ' + h(d.status) + '">' + h(d.status) + '</span><span class="fa">' +
         (d.pdfUrl ? '<a class="btn ghost sm" href="' + h(safeUrl(d.pdfUrl)) + '" target="_blank" rel="noopener" title="Open PDF">' + icon('ext') + '</a>' : '') +
+        (d.batchId ? '<button class="btn ghost sm" data-hrs="' + h(d.batchId) + '" data-code="' + h(d.code) + '" title="Hours rendered" aria-label="Hours rendered for ' + h(d.code) + '">' + icon('clock') + '</button>' : '') +
         '<button class="btn ghost sm danger-ghost" data-del="' + h(d.code) + '" title="Delete" aria-label="Delete ' + h(d.code) + '">' + icon('trash') + '</button></span></div>').join('') +
       (r.total > r.items.length ? '<div class="fpager"><span>' + (FL.offset + 1) + '–' + (FL.offset + r.items.length) + ' of ' + r.total + '</span><span>' +
         (FL.offset > 0 ? '<button type="button" class="btn sm" data-pg="-1">Newer</button>' : '') + (FL.offset + r.items.length < r.total ? '<button type="button" class="btn sm" data-pg="1">Older</button>' : '') + '</span></div>' : '')
@@ -6447,7 +6514,10 @@ const Mock = (function () {
   const peek = (o) => { const n = numbering(o), k = pkey(o, n); const seq = db.counters[k] != null ? db.counters[k] + 1 : Math.max(1, o.startSeq || 1); return render(n.fmt, o.code, seq, n.pad); };
   const base = () => (db.settings && db.settings.verifyBaseUrl) || (location.origin + location.pathname);
   const vurl = (c) => base() + '?v=' + encodeURIComponent(c) + '&k=' + vkey(c);
-  const docOut = (d) => Object.assign({}, d, { pdfUrl: d.batchId ? (mem.pdfs[d.batchId] || '') : (mem.pdfs[d.code] || ''), thumb: mem.thumbs[d.code] || '' });
+  const hoursOf = (d) => { if (!d.batchId) return null; const m = db.hours || {}; return m['C:' + d.code] != null ? m['C:' + d.code] : m['B:' + d.batchId] != null ? m['B:' + d.batchId] : null; };
+  const cleanHrs = (v) => { if (v === '' || v == null) return null; const n = Math.round(Number(String(v).replace(',', '.')) * 100) / 100; if (!(n >= 0 && n <= 10000)) throw new Error('Hours must be a number from 0 to 10000.'); return n; };
+  const setHrs = (k, v) => { db.hours = db.hours || {}; if (v == null) delete db.hours[k]; else db.hours[k] = v; };
+  const docOut = (d) => Object.assign({}, d, { pdfUrl: d.batchId ? (mem.pdfs[d.batchId] || '') : (mem.pdfs[d.code] || ''), thumb: mem.thumbs[d.code] || '', hours: hoursOf(d) });
   const bytesUrl = (payload) => {
     const b64 = typeof payload === 'string' ? payload : payload.inline;
     const bin = atob(b64), arr = new Uint8Array(bin.length);
@@ -6531,9 +6601,11 @@ const Mock = (function () {
         seq++;
         db.docs.push({ code: code, officeCode: o.code, officeName: o.name, docType: 'Certificate', subject: meta.title, preparedBy: meta.preparedBy || '', createdAt: now().toISOString(),
           status: 'RESERVED', pages: 1, scanCount: 0, lastScanAt: '', revision: 0, remarks: '', filedAt: '', tags: '', recipient: r.name, batchId: batchId, batchPage: i + 1 });
+        if (r.hours !== '' && r.hours != null) setHrs('C:' + code, cleanHrs(r.hours));
         return { code: code, verifyUrl: vurl(code) };
       });
       db.counters[k] = seq - 1;
+      setHrs('B:' + batchId, cleanHrs(meta.hours));
       save();
       btok[batchId] = tok();
       return { batchId: batchId, batchToken: btok[batchId], items: items, dateText: longDate() };
@@ -6595,8 +6667,25 @@ const Mock = (function () {
       }
       db.docs.splice(i, 1);
       if (mem.pdfs[code]) { URL.revokeObjectURL(mem.pdfs[code]); delete mem.pdfs[code]; }
-      delete mem.thumbs[code]; delete db.sources[code]; audit(recycle ? 'DELETE_RECYCLE' : 'DELETE', code + ' — ' + d.subject); save();
+      delete mem.thumbs[code]; delete db.sources[code]; setHrs('C:' + code, null); audit(recycle ? 'DELETE_RECYCLE' : 'DELETE', code + ' — ' + d.subject); save();
       return { code: code, deleted: true, recycled: !!recycle };
+    },
+    adminGetHours(t, batchId) {
+      reqAdmin(t);
+      const people = db.docs.filter((d) => d.batchId === batchId).sort((a, b) => (a.code < b.code ? -1 : 1));
+      if (!people.length) throw new Error('Certificate batch not found.');
+      const m = db.hours || {};
+      return { batchId: batchId, title: people[0].subject, hours: m['B:' + batchId] != null ? m['B:' + batchId] : null,
+        people: people.map((d) => ({ code: d.code, recipient: d.recipient, status: d.status, own: m['C:' + d.code] != null ? m['C:' + d.code] : null })) };
+    },
+    adminSetHours(t, ch) {
+      reqAdmin(t);
+      ch = ch || {};
+      if (!db.docs.some((d) => d.batchId === ch.batchId)) throw new Error('Certificate batch not found.');
+      if ('hours' in ch) setHrs('B:' + ch.batchId, cleanHrs(ch.hours));
+      (ch.people || []).forEach((x) => { const d = doc(x.code); if (d && d.batchId === ch.batchId) setHrs('C:' + d.code, cleanHrs(x.hours)); });
+      audit('HOURS', ch.batchId); save();
+      return fns.adminGetHours(t, ch.batchId);
     },
     _search(q) {
       const t = (q.text || '').toLowerCase(), tag = (q.tag || '').toUpperCase();
@@ -6637,7 +6726,7 @@ const Mock = (function () {
       save();
       const base0 = { found: true, code: d.code, status: d.status, docType: d.docType, officeName: d.officeName, createdAt: d.createdAt, isCertificate: !!d.batchId, remarks: d.status === 'VOID' ? d.remarks : '', limited: !full };
       if (!full) return base0;
-      return Object.assign({ isCertificate: !!d.batchId }, docOut(d), base0, { limited: false, pdfUrl: db.settings.pdfSharing === 'private' || d.batchId ? '' : (mem.pdfs[code] || '') });
+      return Object.assign({ isCertificate: !!d.batchId }, docOut(d), base0, { limited: false, hours: hoursOf(d), pdfUrl: db.settings.pdfSharing === 'private' || d.batchId ? '' : (mem.pdfs[code] || '') });
     },
     adminLogin(code) {
       db.fails = (db.fails || []).filter((x) => Date.now() - x < 900000);
