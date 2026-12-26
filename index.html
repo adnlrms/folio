@@ -106,7 +106,7 @@ svg.i { width: 18px; height: 18px; flex: none; stroke: currentColor; fill: none;
 }
 .tab .kbd { margin-left: auto; font: 500 10.5px var(--f-mono); color: var(--ink-3); }
 .rail-foot { margin-top: auto; padding: 14px 18px 0; display: grid; gap: 8px; font-size: 12px; color: var(--ink-3); }
-.rail-foot .row { display: flex; gap: 6px; flex-wrap: wrap; }
+.rf-links { display: grid; grid-template-columns: auto auto; gap: 8px 14px; justify-content: start; justify-items: start; }
 .linkbtn { border: 0; background: none; padding: 0; color: var(--ink-2); text-decoration: underline; text-underline-offset: 3px; font-size: 12px; }
 .linkbtn:hover { color: var(--ink); }
 
@@ -288,9 +288,9 @@ svg.i { width: 18px; height: 18px; flex: none; stroke: currentColor; fill: none;
 .search-wrap { position: relative; }
 .search-wrap svg { position: absolute; left: 13px; top: 50%; transform: translateY(-50%); color: var(--ink-3); }
 .filters { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 10px; margin-bottom: 16px; }
-.ledger { background: var(--surface); border: 1px solid var(--rule); border-radius: var(--r); overflow: hidden; }
+.ledger { background: var(--surface); border-block: 1px solid var(--rule); }
 .ledger-head, .lrow { display: grid; grid-template-columns: 200px minmax(0, 1fr) 150px 110px 80px 150px; gap: 14px; align-items: center; padding: 10px 16px; }
-.ledger-head { font: 600 10.5px var(--f-mono); letter-spacing: .08em; text-transform: uppercase; color: var(--ink-3); border-bottom: 2px solid var(--ink); background: var(--surface-2); }
+.ledger-head { font: 600 10.5px var(--f-mono); letter-spacing: .08em; text-transform: uppercase; color: var(--ink-3); border-bottom: 1px solid var(--rule-2); background: var(--surface-2); position: sticky; top: 0; z-index: 2; }
 .lrow { border-bottom: 1px solid var(--rule); font-size: 14px; }
 .lrow:last-child { border-bottom: 0; }
 .lrow:hover { background: var(--surface-2); }
@@ -596,7 +596,6 @@ dialog.wide { max-width: min(980px, calc(100vw - 16px)); }
 .rfoot .acts { display: flex; gap: 0; }
 .rfoot .acts .btn span { display: none; }
 .ledger-head, .lrow { grid-template-columns: 40px 190px minmax(0, 1fr) 140px 90px 60px 170px; }
-.lrow { border-left: 3px solid var(--oc, transparent); }
 .c-thumb { width: 36px; height: 50px; border-radius: 3px; overflow: hidden; background: var(--surface-3); display: grid; place-items: center; border: 1px solid var(--rule); }
 .c-thumb img { width: 100%; height: 100%; object-fit: cover; object-position: top; }
 .c-thumb .nothumb svg { width: 18px; height: 18px; }
@@ -920,7 +919,7 @@ h1, h2, h3 { text-wrap: balance; }
 .rcard:hover .rbody { border-top-color: var(--rule); }
 .rbody .subj { font-size: 14.5px; font-weight: 600; }
 .ledger-head { border-bottom-width: 1px; padding-top: 12px; padding-bottom: 12px; }
-.lrow { border-left-width: 5px; padding-top: 12px; padding-bottom: 12px; }
+.lrow { padding-top: 12px; padding-bottom: 12px; }
 :root[data-theme="dark"] .rbody .code, :root[data-theme="dark"] .lrow .code { color: color-mix(in srgb, var(--oc, var(--stamp)) 42%, white); }
 :root[data-theme="dark"] .stamp-code:not(.pending) { color: color-mix(in srgb, var(--stamp) 50%, white); }
 .empty { padding: 56px 20px; }
@@ -1013,7 +1012,7 @@ dialog.finder-dlg { max-width: min(640px, calc(100vw - 24px)); margin-top: 12vh;
 .rec-count { display: flex; gap: 14px; align-items: center; } .rec-count .linkbtn { font-size: 13px; }
 .rmonth { grid-column: 1 / -1; margin: 10px 0 -6px; font: 700 18px/1.2 var(--f-display); } .rmonth:first-child { margin-top: 0; }
 .lrow .subj { border: 0; background: none; padding: 0; text-align: left; font-size: inherit; color: inherit; } .lrow .subj:hover { text-decoration: underline; text-underline-offset: 3px; }
-.lrow .acts .btn span { display: none; } .lrow .acts .btn { padding: 0 8px; }
+.lrow .acts .btn { padding: 0 8px; gap: 5px; }
 /* a record without a preview shows a small drawn page */
 .mini { position: relative; display: block; width: 62%; aspect-ratio: 210 / 297; padding: 9% 8%; background: #fff; box-shadow: 0 1px 4px rgba(22,35,63,.18); text-align: center; }
 .mini.land { width: 78%; aspect-ratio: 297 / 210; padding: 5% 8%; }
@@ -1066,7 +1065,7 @@ dialog.finder-dlg { max-width: min(640px, calc(100vw - 24px)); margin-top: 12vh;
 @keyframes fa-drop { from { transform: translateY(-230px); opacity: 0; } 25% { opacity: 1; } to { transform: translateY(0); } }
 @keyframes fa-fade { 0% { opacity: 0; } 8%, 84% { opacity: 1; } 100% { opacity: 0; } }
 
-@media (min-width: 1181px) { .ledger-head, .lrow { grid-template-columns: 40px 176px minmax(0, 1fr) 160px 76px 48px 196px; } }
+@media (min-width: 1181px) { .ledger-head, .lrow { grid-template-columns: 40px 176px minmax(0, 1fr) 170px 76px 56px 172px; } }
 @media (max-width: 1180px) { .filters { grid-template-columns: repeat(5, minmax(0, 1fr)); } }
 @media (max-width: 980px) { .filters { grid-template-columns: repeat(3, minmax(0, 1fr)); } .rec-detail { grid-template-columns: minmax(0, 220px) minmax(0, 1fr); gap: 20px; } }
 @media (max-width: 860px) {
@@ -1196,12 +1195,79 @@ kbd { font: 500 12px/1 var(--f-body); } .keys kbd { display: inline-block; paddi
 @media (hover: none), (max-width: 860px), (prefers-reduced-transparency: reduce) { .rbody, .st .st-pane { -webkit-backdrop-filter: none; backdrop-filter: none; background: var(--glass-solid); } }
 @media (prefers-reduced-motion: reduce) { .rcard .rthumb img, .rcard .rthumb .mini, .rcard .rbody, .st .mini, .st .st-pane { transition: none; transform: none !important; } }
 @media (forced-colors: active) { .rbody, .rthumb, .st { border: 1px solid; } }
+
+/* v7: certificates made together, stacked in one holder */
+.pile { position: relative; display: block; width: 80%; margin-top: 16px; } .rthumb .pile img, .rthumb .pile .mini, .rthumb.land .pile img { position: relative; z-index: 1; display: block; width: 100%; margin: 0; }
+.pile::before, .pile::after { content: ''; position: absolute; inset: 0; background: #fff; border-radius: 2px; box-shadow: 0 0 0 .5px rgba(1,39,90,.24), 0 8px 14px -10px var(--glass-drop); transition: transform .34s cubic-bezier(.2,.8,.25,1); }
+.pile::before { transform: translate(9px, -10px); } .pile::after { transform: translate(4.5px, -5px); }
+.rcard:not(:has(.land, .rthumb img)) .pile { width: 80%; }
+.pile-n { position: absolute; z-index: 2; top: 9px; left: 9px; min-width: 28px; padding: 5px 8px; border-radius: 7px; background: var(--manila); color: #16233f; font: 700 13px/1 var(--f-display); text-align: center; }
+.rbody { display: flex; flex-direction: column; } .rfoot { margin-top: auto; } .rcard.bunch .rfoot .acts .btn span { display: inline; font-size: 13px; } .rcard.bunch .rfoot .acts .btn { gap: 5px; padding: 0 7px; }
+.bunch .rbody .code { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+@media (hover: hover) { .bunch:hover .pile::before { transform: translate(13px, -15px) rotate(2.5deg); } .bunch:hover .pile::after { transform: translate(6px, -8px) rotate(1deg); } .bunch:hover .rthumb .pile :is(img, .mini) { transform: none; } }
+@media (prefers-reduced-motion: reduce) { .pile::before, .pile::after { transition: none; } }
+.bn { display: grid; gap: 16px; } .bn-top { display: flex; justify-content: space-between; align-items: center; gap: 14px; flex-wrap: wrap; } .bn-top p { margin: 0; display: grid; gap: 3px; } .bn-top p b { font: 700 19px/1.25 var(--f-display); } .bn-top p span { font-size: 14px; color: var(--ink-2); } .bn-acts { display: flex; gap: 8px; flex-wrap: wrap; }
+.bn-list { display: grid; min-height: 190px; align-content: start; border-top: 1px solid var(--rule); } .bn-list .sk { margin-top: 8px; }
+.bn-row { display: grid; grid-template-columns: minmax(0, 1fr) 170px 80px 70px 62px; gap: 12px; align-items: center; padding: 12px 8px; border: 0; border-bottom: 1px solid var(--rule); background: none; text-align: left; font-size: 13.5px; color: var(--ink-2); } .bn-row:hover { background: var(--surface-2); } .bn-row b { font-weight: 600; font-size: 14.5px; color: var(--ink); overflow-wrap: anywhere; } .bn-row .chip { justify-self: end; } .bn-more { justify-self: center; margin-top: 14px; }
+@media (max-width: 720px) { .bn-row { grid-template-columns: minmax(0, 1fr) auto; gap: 4px 10px; } .bn-row span:nth-of-type(1) { grid-row: 2; } .bn-row span:nth-of-type(2) { display: none; } .bn-row span:nth-of-type(3) { grid-row: 2; justify-self: end; } .bn-row .chip { grid-row: 1; grid-column: 2; } }
+
+.thumb-void { z-index: 3; }
+/* v8: templates, whole-stack actions, participants */
+.htpl { display: flex; align-items: baseline; justify-content: space-between; gap: 12px; } .st.own .st-pane > span { display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; overflow-wrap: anywhere; font-size: 13.5px; line-height: 1.25; } .st.own .st-pane { --manila: var(--stamp); }
+.bn-admin { display: flex; gap: 8px; flex-wrap: wrap; }
+.pp { display: grid; grid-template-columns: minmax(220px, 300px) minmax(0, 1fr); gap: 28px; align-items: start; margin-top: 20px; } .pp > .hint, .pp > .empty, .pp > .sk { grid-column: 1 / -1; } .pp > .pp-pick { grid-column: auto; margin: 14px 0 0; }
+.pp-names { display: grid; border-top: 1px solid var(--rule); } .pp-n { display: flex; gap: 11px; align-items: center; padding: 11px 6px; border-bottom: 1px solid var(--rule); cursor: pointer; } .pp-n:hover { background: var(--surface-2); } .pp-n input { width: 18px; height: 18px; flex: none; accent-color: var(--navy); } .pp-n b { display: block; font-weight: 600; font-size: 14.5px; overflow-wrap: anywhere; } .pp-n small { font-size: 13px; color: var(--ink-3); } .pp-names .hint { margin: 12px 0 0; }
+.pp-head { display: flex; justify-content: space-between; align-items: end; gap: 18px; flex-wrap: wrap; } .pp-head h2 { margin: 0; font-size: 23px; overflow-wrap: anywhere; } .pp-head p { margin: 5px 0 0; color: var(--ink-2); } .pp-head .field { min-width: 130px; }
+.rec-table .pp-table { font-size: 14px; } .pp-table th, .pp-table td { padding: 10px 12px; } .pp-table td:first-child { white-space: normal; min-width: 200px; } .pp-table th:last-child, .pp-table td:last-child { text-align: right; font-variant-numeric: tabular-nums; } .pp-table tfoot th, .pp-table tfoot td { background: var(--surface-2); color: var(--ink); font-weight: 700; font-size: 14px; border-bottom: 0; } .pp-table tfoot th { text-align: right; }
+@media (max-width: 980px) { .pp { grid-template-columns: minmax(0, 1fr); gap: 20px; } }
+@media (max-width: 720px) { .vhead .seg { width: 100%; } .vhead .seg button { flex: 1; padding: 0 6px; } .pp-page { padding: 18px 16px; } }
+
+/* =====================================================================
+   v9: quick views, active filters, row menu, quieter status, phone actions
+   ===================================================================== */
+.create { grid-template-columns: 300px minmax(0, 1fr); } @media (min-width: 1600px) { .create { grid-template-columns: 340px minmax(0, 1fr); } }
+@media (max-width: 980px) { .create { grid-template-columns: minmax(0, 1fr); } }
+#modeBox:empty, #outboxBox:empty, #filedBox:empty { display: none; }
+.searchbar, .searchbar:has(#filtBtn) { grid-template-columns: minmax(0, 1fr) auto auto; } #ppForm { grid-template-columns: minmax(0, 1fr) auto; }
+.filt-btn { display: inline-flex; margin: 0; } .filt-btn[aria-expanded=true] { background: var(--surface-3); }
+.filters:not(.open) { display: none; } .filters.open { margin: 4px 0 18px; padding: 16px; background: var(--surface-2); border-radius: 8px; }
+.qviews { display: flex; gap: 6px; overflow-x: auto; scrollbar-width: none; margin: 0 0 18px; padding: 2px; } .qviews button { flex: none; min-height: 36px; padding: 0 13px; border: 1px solid transparent; border-radius: 7px; background: none; color: var(--ink-2); font-weight: 600; font-size: 14px; } .qviews button:hover { background: var(--surface-2); color: var(--ink); } .qviews button[aria-pressed=true] { background: var(--manila-soft); color: var(--manila-ink); }
+.rec-bar { gap: 14px; margin: 14px 0 12px; min-height: 40px; } .rec-count { flex: 1; min-width: 0; flex-wrap: wrap; gap: 8px 12px; } #recTotal { font-weight: 600; font-size: 14px; color: var(--ink); } #recTotal:empty { display: none; } #recTotal small { font-size: inherit; font-weight: 400; color: var(--ink-2); }
+.fchips { display: contents; } .fchip { display: inline-flex; align-items: center; gap: 6px; min-height: 30px; padding: 0 8px 0 11px; border: 1px solid var(--rule-2); border-radius: 6px; background: var(--surface); font-size: 13px; font-weight: 600; color: var(--ink); } .fchip svg { width: 14px; height: 14px; color: var(--ink-3); } .fchip:hover { background: var(--surface-2); }
+.dense-btn { display: none; } @media (min-width: 1181px) { [data-layout=list] .dense-btn { display: inline; } } .dense-btn[aria-pressed=true] { font-weight: 700; color: var(--ink); }
+.menu { position: fixed; z-index: 60; min-width: 218px; padding: 6px; background: var(--surface); border: 1px solid var(--rule); border-radius: 9px; box-shadow: 0 14px 34px -10px rgba(1,39,90,.38); display: grid; } .menu button { display: flex; align-items: center; gap: 11px; min-height: 40px; padding: 0 12px; border: 0; border-radius: 6px; background: none; text-align: left; font-size: 14px; font-weight: 500; color: var(--ink); } .menu svg { width: 18px; height: 18px; color: var(--ink-3); } .menu button:hover, .menu button:focus-visible { background: var(--surface-3); outline: none; } .menu .danger { color: var(--stamp); margin-top: 7px; position: relative; } .menu .danger::before { content: ''; position: absolute; inset: -4px 0 auto; border-top: 1px solid var(--rule); } .menu .danger svg { color: inherit; }
+/* a filed record is the normal case, so only the exceptions are marked on cards */
+.rfoot .chip.FILED { display: none; } .rcard .rfoot .acts { margin: 0 -5px; flex: 1; align-items: center; } .rcard .rfoot .acts .btn span, .rcard.bunch .rfoot .acts .btn span { display: inline; font-size: 13px; } .rcard .rfoot .acts .btn { gap: 5px; padding: 0 7px; } .rfoot .more { margin-left: auto; } .rfoot .chip + .acts { justify-content: flex-end; } .rfoot .chip.FILED + .acts { justify-content: flex-start; }
+.c-thumb .mini.land { width: 34px; height: auto; aspect-ratio: 297 / 210; padding: 3px; align-self: center; box-shadow: 0 0 0 1px var(--rule); } .c-thumb .mini.land i { width: 7px; margin-bottom: 2px; } .c-thumb .mini.land u { margin-bottom: 2px; }
+@media (min-width: 1181px) { .dense .c-thumb, .dense .lrow .meta { display: none; } .dense .ledger-head, .dense .lrow { grid-template-columns: 176px minmax(0, 1fr) 170px 76px 56px 172px; } .dense .ledger-head > span:first-child { display: none; } .dense .lrow { padding-top: 3px; padding-bottom: 3px; } .dense .lrow .subj { -webkit-line-clamp: 1; } }
+/* home */
+.hhead { align-items: baseline; } .hhead h1 { font-size: clamp(25px, 2.4vw, 30px); } .hhead p { margin: 0; font-size: 15px; } .home { gap: 32px; padding-top: 28px; }
+.hh { display: flex; justify-content: space-between; align-items: baseline; gap: 12px; } .home h2 .count { display: inline-block; min-width: 26px; margin-left: 6px; padding: 3px 7px; border-radius: 6px; background: var(--manila); color: #16233f; font: 700 14px/1.3 var(--f-display); text-align: center; } .hlist + h2 { margin-top: 26px; }
+.hrow .go { flex: none; padding: 6px 13px; border: 1px solid var(--rule-2); border-radius: 7px; background: var(--surface); font-weight: 600; font-size: 13.5px; color: var(--ink); } .hrow:hover .go { background: var(--navy); border-color: var(--navy); color: var(--on-navy); }
+/* report */
+.rep-head { align-items: center; } .rep-head h2 { font-size: 22px; } .rep-head h2 b { font-size: 34px; margin-right: 4px; } .rep-year { grid-auto-flow: column; align-items: center; gap: 10px; min-width: 150px; }
+.finding { margin: -4px 0 0; font-size: 16px; line-height: 1.55; color: var(--ink-2); max-width: 70ch; } .finding b { color: var(--ink); }
+.facts { display: flex; flex-wrap: wrap; gap: 8px 22px; align-items: center; font-size: 14px; color: var(--ink-2); } .facts b { font: 700 17px/1 var(--f-display); color: var(--ink); } .facts button { min-height: 36px; padding: 0; border: 0; background: none; color: var(--ink-2); font-size: 14px; text-decoration: underline; text-underline-offset: 4px; } .facts button:hover { color: var(--ink); } .facts button:disabled { text-decoration: none; opacity: 1; cursor: default; }
+/* tablets and phones */
+@media (max-width: 1180px) { .rgrid { grid-template-columns: repeat(auto-fill, minmax(206px, 1fr)); } .lrow .acts { margin-left: 52px; } }
+@media (max-width: 860px) { .rgrid { grid-template-columns: repeat(auto-fill, minmax(160px, 1fr)); } .rcard .rfoot .acts { flex-basis: 100%; }
+  .btn.sm, .seg button, .seg.sm button, .qviews button, .tagbox input, .facts button { min-height: 44px; } .seg.sm button { min-width: 44px; } .rfoot .more, .lrow .more { min-width: 44px; } .fchip { min-height: 38px; } .swatch { min-height: 44px; min-width: 44px; } .linkbtn { min-height: 40px; } .hrow .go { padding: 10px 14px; } .menu button { min-height: 46px; }
+  .rcard .rfoot .acts .btn { padding: 0 5px; } .finding { font-size: 15px; } }
+@media (max-width: 560px) { .searchbar:has(#filtBtn) { grid-template-columns: minmax(0, 1fr) auto; } .searchbar:has(#filtBtn) .btn.primary { display: none; } .filt-btn { padding: 0 14px !important; } .qviews { margin: 0 -16px 14px; padding: 2px 16px; }
+  #recTotal small, .rep-year > span { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); } .rep-year { min-width: 96px; } #vForm { grid-template-columns: minmax(0, 1fr); }
+  .hhead { flex-wrap: wrap; gap: 4px 14px; } .scan-cta { display: grid; grid-template-columns: 1fr 1fr; } .vt-main .scan-cta .btn { padding: 0 8px; } .rep-head h2 { width: 100%; } .rep-head > div { margin-left: auto; } .rcard .rfoot .acts .btn svg { display: none; } .rcard .rfoot .acts .more svg { display: block; } }
+@media (max-width: 980px) {
+  .slip:has(#aFile) .actions, .certs .slip .actions { grid-template-columns: minmax(0, 1fr) 50px 50px; gap: 8px; padding: 10px 22px; } .slip:has(#aFile) .actions:not(:has(#aClear)) { grid-template-columns: minmax(0, 1fr) 50px; }
+  .slip #aFile, .slip #cGen, .slip #aFilePrint, .slip #aFilePrint:last-child { grid-column: auto; } .slip .actions .btn { min-height: 48px; } .slip .actions #aFile, .slip .actions #cGen { font-size: 15px; }
+  .slip #aFilePrint, .slip #aClear, .slip #cPrev, .slip #cReset { font-size: 0; gap: 0; padding: 0; border: 1px solid var(--rule-2); } .slip .actions svg { width: 20px; height: 20px; }
+}
 </style>
 <style id="page-style">@page { size: A4; margin: 0; }</style>
 </head>
 <body>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true">
   <defs>
+    <symbol id="i-more" viewBox="0 0 24 24"><circle cx="5.5" cy="12" r="1.4" fill="currentColor"/><circle cx="12" cy="12" r="1.4" fill="currentColor"/><circle cx="18.5" cy="12" r="1.4" fill="currentColor"/></symbol>
     <symbol id="i-plus" viewBox="0 0 24 24"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5"/><path d="M12 11v6M9 14h6"/></symbol>
     <symbol id="i-search" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></symbol>
     <symbol id="i-shield" viewBox="0 0 24 24"><path d="M12 3 4 6v6c0 4.5 3.4 8.3 8 9 4.6-.7 8-4.5 8-9V6z"/><path d="m9 12 2 2 4-4"/></symbol>
@@ -1276,7 +1342,7 @@ kbd { font: 500 12px/1 var(--f-body); } .keys kbd { display: inline-block; paddi
       <button class="tab tab-admin" data-view="admin"><svg class="i"><use href="#i-gear"/></svg><span>Admin</span></button>
     </nav>
     <div class="rail-foot">
-      <div class="row"><button class="linkbtn" data-privacy>Privacy notice</button><span>·</span><button class="linkbtn" data-install>Install app</button><span>·</span><button class="linkbtn" data-theme-toggle>Theme</button><span>·</span><button class="linkbtn" data-tour>Tour</button></div>
+      <div class="rf-links"><button class="linkbtn" data-theme-toggle>Change theme</button><button class="linkbtn" data-install>Install app</button><button class="linkbtn" data-tour>Take the tour</button><button class="linkbtn" data-privacy>Privacy notice</button></div>
       <div class="net-chip sm" data-net hidden>Offline — drafts are saved on this device</div>
     </div>
   </aside>
@@ -1371,6 +1437,7 @@ function safeImg(u) {
 function safeUrl(u) { u = String(u || ''); return /^(https:\/\/|blob:)/i.test(u) && !/[\s"'<>]/.test(u) ? u : ''; }
 function errMsg(e) {
   const m = (e && e.message) || String(e || 'Something went wrong.');
+  if (/^(Error:\s*)?Unknown action/i.test(m)) return 'This feature needs the newest Code.gs. Paste it into Apps Script and deploy a new version.';
   return m.replace(/^(Exception|Error):\s*/i, '');
 }
 
@@ -2652,6 +2719,64 @@ function applyTheme() {
    HOME view: start something, or carry on with what is unfinished
    ===================================================================== */
 /** Opens a new document, blank or from the template of its type. What was in the editor stays in Saved drafts. */
+/* ---------- document templates: any finished document can start the next one ---------- */
+function docTpls() { return S.docTpls || (S.docTpls = store.get('docTpls', [])); }
+function setDocTpls(list) { S.docTpls = list || []; store.set('docTpls', S.docTpls); if (S.view === 'home') renderHome(true); }
+/** The document's own date and year become blanks that are filled in when the template is used. */
+function toTemplate(html, day) {
+  let x = fillIndexLine(stripOrient(html), []);
+  const d = longDate(day), y = d.slice(-4);
+  const i = x.indexOf(d);
+  if (i >= 0) x = x.slice(0, i) + '{{DATE}}' + x.slice(i + d.length);
+  const k = x.search(new RegExp(',\\s*s\\.\\s*' + y + '\\b'));
+  if (k >= 0 && k < 2500) x = x.slice(0, k) + x.slice(k).replace(y, '{{YEAR}}');
+  return x;
+}
+function fromTemplate(html) { return String(html || '').replace('{{DATE}}', longDate()).replace('{{YEAR}}', String(srvYear())); }
+async function saveAsTemplate(o) {
+  if (!String(o.html || '').replace(/<[^>]*>/g, '').trim() && !/<img/i.test(o.html || '')) return toast('There is nothing to save yet. Write the document first.', true);
+  const r = await openDialog({ title: 'Save as template',
+    body: '<label class="field"><span>Template name</span><input class="input" name="name" maxlength="80" required value="' + h(String(o.subject || o.type || '').slice(0, 80)) + '"></label>' +
+      '<p class="hint" style="margin:0">It appears on Home for everyone in the office. The control number and QR code are not copied, and the date is updated each time it is used.</p>',
+    validate: (f) => (f.name.value.trim() ? '' : 'Give the template a name.'),
+    onOpen: (d) => setTimeout(() => $('input', d).select(), 60),
+    actions: '<button class="btn" value="cancel" formnovalidate>Cancel</button><button class="btn primary" value="ok">Save template</button>' });
+  if (!r) return;
+  const name = r.data.name.trim();
+  if (docTpls().some((t) => t.name.toLowerCase() === name.toLowerCase()) && !(await confirmBox('Replace the template?', 'A template named "' + name + '" already exists. Saving replaces it.', 'Replace'))) return;
+  const same = docTpls().filter((t) => t.name.toLowerCase() === name.toLowerCase())[0];
+  try {
+    setDocTpls(await userApi('saveDocTemplate', { name: same ? same.name : name, docType: o.type, orient: orientOf(o.html), html: toTemplate(o.html, o.day) }));
+    toast('Template saved. Find it on Home.');
+  } catch (e) { toast(errMsg(e), true); }
+}
+async function openTemplate(id) {
+  const b = busy('Opening the template', ['Loading']);
+  let t;
+  try { b.step(0); t = await userApi('getDocTemplate', id); } catch (e) { b.close(); toast(errMsg(e), true); return; }
+  b.close();
+  flushDraft();
+  go('create');
+  if (S.boot.types.indexOf(t.docType) >= 0) $('#fType').value = t.docType;
+  $('#fSubject').value = '';
+  newDocument(true, withOrient(fromTemplate(t.html), t.orient));
+  clearTimeout(draftTimer); draftTimer = null;
+  setPane($('[data-v="create"] .create'), 'slip');
+}
+async function manageTemplates() {
+  let run = null;
+  await openDialog({ title: 'Your templates', noFocus: true, actions: '<button class="btn primary" value="ok">Done</button>',
+    body: '<div class="olist">' + docTpls().map((t) => '<div class="orow" style="grid-template-columns:minmax(0,1fr) auto"><span><span class="on">' + h(t.name) + '</span><br><span class="os">' + h([t.docType, t.updated ? 'saved ' + fmtDate(t.updated) : ''].filter(Boolean).join(', ')) + '</span></span>' +
+      '<span style="display:flex;gap:4px"><button type="button" class="btn sm" data-ot="' + h(t.id) + '">Use</button><button type="button" class="btn ghost sm danger" data-dt="' + h(t.id) + '" aria-label="Delete the template ' + h(t.name) + '">' + icon('trash') + '</button></span></div>').join('') + '</div>',
+    onOpen: (d) => { $('.olist', d).onclick = (e) => { const x = e.target.closest('button'); if (x) { run = x.dataset; d.close(); } }; } });
+  if (!run) return;
+  if (run.ot) return openTemplate(run.ot);
+  const t = docTpls().filter((x) => x.id === run.dt)[0];
+  if (t && await confirmBox('Delete this template?', '"' + t.name + '" is removed for everyone. Documents made from it are not affected.', 'Delete', true)) {
+    try { setDocTpls(await userApi('deleteDocTemplate', t.id)); toast('Template deleted.'); } catch (e) { toast(errMsg(e), true); }
+  }
+  if (docTpls().length) return manageTemplates();
+}
 function startDoc(type) {
   flushDraft();
   go('create');
@@ -2667,11 +2792,12 @@ let homeBusy = false;
 async function loadHome() {
   if (homeBusy || !S.staffCode || !navigator.onLine) return;
   homeBusy = true;
+  userApi('listDocTemplates').then((l) => { if (JSON.stringify(l) !== JSON.stringify(docTpls())) setDocTpls(l); }).catch(() => { /* older backend, or offline: the saved list stays */ });
   const q = (o) => Object.assign({ text: '', office: '', type: '', status: '', tag: '', from: '', to: '', offset: 0 }, o);
   try {
-    const r = await Promise.all([userApi('searchDocuments', q({ limit: 7 })), userApi('searchDocuments', q({ status: 'RESERVED', limit: 5 }))]);
-    const lean = (x) => x.items.map((d) => { const y = Object.assign({}, d); delete y.thumb; return y; });
-    S.home = { at: Date.now(), recent: lean(r[0]), total: r[0].total, open: lean(r[1]).filter((d) => !d.batchId), openTotal: r[1].total };
+    const r = await Promise.all([userApi('searchDocuments', q({ limit: 7, group: true })), userApi('searchDocuments', q({ status: 'RESERVED', limit: 5 }))]);
+    const lean = (x) => bunchItems(x).map((d) => { const y = Object.assign({}, d); delete y.thumb; return y; });
+    S.home = { at: Date.now(), recent: lean(r[0]), total: r[0].total, open: lean(r[1]).filter((d) => !d.batchId), openTotal: r[1].total, openAll: r[1].items.every((d) => !d.batchId) };
     store.set('home', S.home);
     S.homeErr = '';
   } catch (e) { S.homeErr = errMsg(e); }
@@ -2689,14 +2815,18 @@ function renderHome(fresh) {
   const H = S.home, held = drafts.map((d) => d.target && d.target.code), open = H ? H.open.filter((d) => held.indexOf(d.code) < 0) : [];
   const sheet = (type, label, land) => '<button type="button" class="st" ' + (land ? 'data-h="certs"' : 'data-new="' + h(type) + '"') + '><span class="st-back"><span class="mini' + (land ? ' land' : '') + (type || land ? '' : ' blank') + '">' + (type || land ? '<i></i><b>' + h(land ? 'Certificate' : type) + '</b><u></u><u></u><u></u><u></u>' : icon('plus')) + '</span></span><span class="st-pane">' + h(label) + '</span></button>';
   const row = (attr, color, title, sub, end) => '<button type="button" class="hrow" ' + attr + '><i style="background:' + h(color) + '"></i><span><b>' + h(title) + '</b><small>' + sub + '</small></span>' + (end || '') + '</button>';
-  const todo = box.map((x) => row('data-h="outbox"', officeColor(x.meta.officeCode), x.meta.subject, 'Waiting for a connection', '<span class="chip RESERVED">Outbox</span>'))
-    .concat(open.map((d, i) => row('data-open-rec="' + i + '"', officeColor(d.officeCode), d.subject, '<span class="mono">' + h(d.code) + '</span> has a number but no file yet', '<span class="chip RESERVED">Unfiled</span>')))
-    .concat(drafts.slice(0, 4).map((d) => row('data-draft="' + h(d.id) + '"', officeColor(d.office), d.subject || '(no subject yet)', h(d.office + ', ' + d.type) + ', saved ' + h(fmtDate(new Date(d.at).toISOString(), true)), '<span class="chip">Draft</span>')));
-  const recent = H ? H.recent.map((d, i) => row('data-rec="' + i + '"', officeColor(d.officeCode), d.recipient || d.subject, '<span class="mono">' + h(d.code) + '</span>, ' + h(d.docType) + ', ' + h(fmtDate(d.createdAt)), '<span class="chip ' + h(d.status) + '">' + statusLabel(d.status) + '</span>')) : [];
+  const wait1 = box.map((x) => row('data-h="outbox"', officeColor(x.meta.officeCode), x.meta.subject, 'Waiting for a connection', '<span class="chip RESERVED">Outbox</span>'))
+    .concat(open.map((d, i) => row('data-open-rec="' + i + '"', officeColor(d.officeCode), d.subject, '<span class="mono">' + h(d.code) + '</span>, ' + h(fmtDate(d.createdAt)), '<span class="go">File</span>')));
+  const nOpen = Math.max(wait1.length, H && H.openAll ? H.openTotal + box.length : 0);
+  const mine = (drafts.slice(0, 4).map((d) => row('data-draft="' + h(d.id) + '"', officeColor(d.office), d.subject || '(no subject yet)', h(d.office + ', ' + d.type) + ', saved ' + h(fmtDate(new Date(d.at).toISOString(), true)), '<span class="go">Open</span>')));
+  const recent = H ? H.recent.map((d, i) => row('data-rec="' + i + '"', officeColor(d.officeCode), d.bunch ? d.subject : d.recipient || d.subject, '<span class="mono">' + h(d.code) + '</span>, ' + h(d.bunch ? bunchCount(d.bunch) : d.docType) + ', ' + h(fmtDate(d.createdAt)), (d.bunch ? d.bunch.open || d.bunch.voided : d.status !== 'FILED') ? (d.bunch ? bunchChip(d) : '<span class="chip ' + h(d.status) + '">' + statusLabel(d.status) + '</span>') : '')) : [];
   const wait = '<div class="hskel">' + '<div class="sk"></div>'.repeat(4) + '</div>';
-  v.innerHTML = '<div class="home"><header class="hhead"><div><h1>' + hi + (who ? ', ' + h(who) : '') + '</h1><p>' + h(nowSrv().toLocaleDateString('en-US', { weekday: 'long', month: 'long', day: 'numeric', year: 'numeric' })) + '</p></div>' + brandLogo() + '</header>' +
+  v.innerHTML = '<div class="home"><header class="hhead"><div><h1>' + hi + (who ? ', ' + h(who) : '') + '</h1></div><p>' + h(nowSrv().toLocaleDateString('en-US', { weekday: 'long', month: 'long', day: 'numeric', year: 'numeric' })) + '</p></header>' +
     '<section class="hstart" aria-label="Start a document"><h2>Start a document</h2><div class="starts">' + sheet('', 'Blank page') + b.types.slice(0, 5).map((t) => sheet(t, t)).join('') + sheet('', 'Certificates', true) + '</div></section>' +
-    '<div class="hcols"><section><h2>Continue</h2>' + (todo.length ? '<div class="hlist">' + todo.join('') + '</div>' : '<p class="hint">Nothing is waiting. Drafts and unfiled numbers show up here.</p>') +
+    (docTpls().length ? '<section class="hstart" aria-label="Your templates"><div class="htpl"><h2>Your templates</h2><button type="button" class="linkbtn" data-h="tpls">Manage</button></div><div class="starts">' +
+      docTpls().map((t) => '<button type="button" class="st own" data-tpl="' + h(t.id) + '" title="' + h(t.name) + '"><span class="st-back"><span class="mini' + (t.orient === 'landscape' ? ' land' : '') + '"><i></i><b>' + h(t.docType || 'Document') + '</b><u></u><u></u><u></u><u></u></span></span><span class="st-pane"><span>' + h(t.name) + '</span></span></button>').join('') + '</div></section>' : '') +
+    '<div class="hcols"><section>' + (wait1.length ? '<div class="hh"><h2>Waiting to be filed <b class="count">' + nOpen + '</b></h2><button type="button" class="linkbtn" data-h="open">See all</button></div><div class="hlist">' + wait1.join('') + '</div>' : '') +
+      (mine.length ? '<h2>Your drafts</h2><div class="hlist">' + mine.join('') + '</div>' : '') + (!wait1.length && !mine.length ? '<h2>Waiting to be filed</h2><p class="hint">Nothing is waiting. Drafts and numbers without a file show up here.</p>' : '') +
       (drafts.length > 4 ? '<button type="button" class="linkbtn" data-h="drafts">All ' + drafts.length + ' drafts</button>' : '') + '</section>' +
     '<section><h2>Recently issued</h2>' + (!S.staffCode ? '<p class="hint">Enter the staff access code to see records on this device.</p><button type="button" class="btn sm" data-h="code">' + icon('lock') + 'Enter staff code</button>'
       : recent.length ? '<div class="hlist">' + recent.join('') + '</div><button type="button" class="linkbtn" data-h="records">See all ' + H.total + ' records</button>'
@@ -2705,11 +2835,14 @@ function renderHome(fresh) {
     const t = e.target.closest('button');
     if (!t) return;
     if (t.dataset.new != null) return startDoc(t.dataset.new);
+    if (t.dataset.tpl) return openTemplate(t.dataset.tpl);
     if (t.dataset.draft) return openDraft(t.dataset.draft);
-    if (t.dataset.rec) return showRecord(H.recent[+t.dataset.rec]);
+    if (t.dataset.rec) { const d = H.recent[+t.dataset.rec]; return d.bunch ? showBunch(d) : showRecord(d); }
     if (t.dataset.openRec) return recordAction('resume', open[+t.dataset.openRec]);
     const a = t.dataset.h;
     if (a === 'certs' || a === 'records') go(a);
+    else if (a === 'tpls') manageTemplates();
+    else if (a === 'open') openQuickView('open');
     else if (a === 'drafts') showDrafts();
     else if (a === 'outbox') { go('create'); processOutbox(true); }
     else if (a === 'code' && await askStaffCode()) renderHome();
@@ -4062,7 +4195,8 @@ function renderSlipState() {
     filed.innerHTML = '<div class="filed"><h3>' + icon('check') + 'Filed to Drive</h3>' +
       '<div class="hint">' + S.filed.pages + ' page' + (S.filed.pages === 1 ? '' : 's') + ' · ' + h($('#fType').value) + ' · ' + h(currentOffice().code) + ' · text is searchable</div>' +
       '<div class="row">' + (S.boot.allowRevisions ? '<button class="btn sm" id="aRevise">' + icon('edit') + 'Revise</button>' : '') +
-      '<button class="btn sm" id="aDup">' + icon('copy') + 'Duplicate as new</button></div></div>';
+      '<button class="btn sm" id="aDup">' + icon('copy') + 'Duplicate as new</button><button class="btn sm" id="aTpl">' + icon('doc') + 'Save as template</button></div></div>';
+    $('#aTpl').onclick = () => saveAsTemplate({ html: withOrient(editorHtml(editorBody()), S.orient), type: $('#fType').value, subject: $('#fSubject').value });
     $('#aPrint').onclick = () => printSheets(S.filed.sheets);
     $('#aOpen').onclick = () => openPdf(S.filed.url || S.filed.blobUrl);
     $('#aDl').onclick = () => downloadBlob(S.filed.blobUrl, S.filed.code + '.pdf');
@@ -4082,16 +4216,16 @@ function renderSlipState() {
       : 'Saving replaces the filed PDF. The control number and QR code stay the same.') +
       '</div><button class="btn ghost sm" id="mCancel" title="Cancel">' + icon('x') + '</button></div>';
     $('#mCancel').onclick = () => newDocument(false);
-    acts.innerHTML = '<button class="btn stamp block" id="aFile">' + icon('check') + (S.target.status === 'RESERVED' ? 'File document' : 'Save revision') + '</button>' +
-      '<button class="btn block" id="aFilePrint">' + icon('print') + 'Save &amp; print</button>';
+    acts.innerHTML = '<button class="btn primary block" id="aFile">' + icon('check') + (S.target.status === 'RESERVED' ? 'File document' : 'Save revision') + '</button>' +
+      '<button class="btn block" id="aFilePrint" title="File and print">' + icon('print') + 'Save &amp; print</button>';
   } else {
     label.textContent = 'Next control no.';
     state.innerHTML = '';
     code.className = 'stamp-code pending';
     code.textContent = S.nextCode || (navigator.onLine ? '—' : 'Assigned when online');
-    acts.innerHTML = '<button class="btn stamp block" id="aFile">' + icon('check') + 'Assign number &amp; file</button>' +
-      '<button class="btn block" id="aFilePrint">' + icon('print') + 'File &amp; print</button>' +
-      '<button class="btn ghost block" id="aClear">' + icon('plus') + 'New document</button>';
+    acts.innerHTML = '<button class="btn primary block" id="aFile">' + icon('check') + 'Assign number &amp; file</button>' +
+      '<button class="btn block" id="aFilePrint" title="File and print">' + icon('print') + 'File &amp; print</button>' +
+      '<button class="btn ghost block" id="aClear" title="New document">' + icon('plus') + 'New document</button>';
     $('#aClear').onclick = () => newDocument(false);
   }
   $('#aFile').onclick = () => fileDocument(false);
@@ -5550,9 +5684,9 @@ function renderCerts() {
       '<div class="tpl-row"><select class="select" id="tplSel" aria-label="Saved templates"><option value="">Saved templates…</option></select>' +
         '<button type="button" class="btn sm" id="tplSave">Save</button><button type="button" class="btn ghost sm danger" id="tplDel" title="Delete template" aria-label="Delete template">' + icon('trash') + '</button></div>' +
       '<div class="actions">' +
-        '<button class="btn stamp block" id="cGen"></button>' +
-        '<button class="btn block" id="cPrev">' + icon('eye') + 'Preview with real names</button>' +
-        '<button class="btn ghost block" id="cReset">' + icon('restore') + 'Start from the sample</button>' +
+        '<button class="btn primary block" id="cGen"></button>' +
+        '<button class="btn block" id="cPrev" title="Preview with real names">' + icon('eye') + 'Preview with real names</button>' +
+        '<button class="btn ghost block" id="cReset" title="Start from the sample">' + icon('restore') + 'Start from the sample</button>' +
       '</div>' +
       '<div id="cResult"></div>' +
     '</aside>' +
@@ -5956,20 +6090,42 @@ async function downloadRecipientTemplate(kind, cols, toDrive) {
    RECORDS + REPORTS
    ===================================================================== */
 const MONTHS = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
+/* quick views: the filters people use most, one tap away */
+const QVIEWS = [['all', 'All records'], ['month', 'This month'], ['open', 'Unfiled'], ['certs', 'Certificates'], ['void', 'Void']];
+function isoDay(d) { return d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0'); }
+function qvPreset(k) { const n = nowSrv(); return { type: k === 'certs' ? 'Certificate' : '', status: k === 'open' ? 'RESERVED' : k === 'void' ? 'VOID' : '', from: k === 'month' ? isoDay(new Date(n.getFullYear(), n.getMonth(), 1)) : '', to: '', tag: '' }; }
+function openQuickView(k) {
+  if ($('#recDocs').hidden) $('[data-rt="docs"]').click();
+  const p = qvPreset(k);
+  $('#sText').value = ''; $('#sOffice').value = ''; $('#sType').value = p.type; $('#sStatus').value = p.status; $('#sFrom').value = p.from; $('#sTo').value = p.to; $('#sTag').value = p.tag;
+  S.records.loaded = true;                              // the search below loads it
+  go('records'); runSearch(0);
+}
+/** Shows which filters are on: the matching quick view, and one removable chip for each. */
+function drawFilterState(q) {
+  const cur = QVIEWS.filter((v) => { const p = qvPreset(v[0]); return ['type', 'status', 'from', 'to', 'tag'].every((k) => (q[k] || '') === p[k]); })[0];
+  $$('#qViews button').forEach((b) => b.setAttribute('aria-pressed', String(!!cur && b.dataset.qv === cur[0])));
+  const day = (v) => fmtDate(v + 'T12:00:00');
+  const on = [['sText', q.text && '"' + q.text + '"'], ['sOffice', q.office], ['sType', q.type], ['sTag', q.tag], ['sStatus', q.status && statusLabel(q.status)], ['sFrom', q.from && 'From ' + day(q.from)], ['sTo', q.to && 'To ' + day(q.to)]].filter((x) => x[1]);
+  $('#fChips').innerHTML = on.map((x) => '<button type="button" class="fchip" data-fx="' + x[0] + '" aria-label="Remove the filter ' + h(x[1]) + '">' + h(x[1]) + icon('x') + '</button>').join('');
+  const n = on.filter((x) => x[0] !== 'sText' && x[0] !== 'sOffice').length;
+  $('#filtBtn span').textContent = n ? 'Filters (' + n + ')' : 'Filters';
+}
 function renderRecords() {
   const v = $('[data-v="records"]');
   const b = S.boot;
   S.recView = store.get('recView', 'grid');
   v.innerHTML =
     '<div class="vhead"><div><h1>Records</h1><p>Every control number issued, newest first.</p></div>' +
-      '<div class="seg" role="group" aria-label="Records or reports"><button type="button" data-rt="docs" aria-pressed="true">' + icon('search') + 'Documents</button>' +
-      '<button type="button" data-rt="reports" aria-pressed="false">' + icon('chart') + 'Reports</button></div></div>' +
+      '<div class="seg" role="group" aria-label="Documents, reports or participants"><button type="button" data-rt="docs" aria-pressed="true">' + icon('search') + 'Documents</button>' +
+      '<button type="button" data-rt="reports" aria-pressed="false">' + icon('chart') + 'Reports</button><button type="button" data-rt="people" aria-pressed="false">' + icon('award') + 'Participants</button></div></div>' +
     '<div class="records" id="recDocs">' +
       '<form class="searchbar" id="sForm" role="search">' +
         '<div class="search-wrap">' + icon('search') + '<input class="input" id="sText" type="search" placeholder="Control number, subject, recipient or name" aria-label="Search records"></div>' +
-        '<button class="btn primary" style="min-height:46px">Search</button>' +
+        '<button type="button" class="btn filt-btn" id="filtBtn" aria-expanded="false" aria-controls="filters">' + icon('gear') + '<span>Filters</span></button><button class="btn primary">Search</button>' +
       '</form>' +
-      '<button type="button" class="btn sm filt-btn" id="filtBtn" aria-expanded="false">' + icon('gear') + 'Filters</button><div class="filters" id="filters">' +
+      '<div class="qviews" id="qViews" role="group" aria-label="Quick views">' + QVIEWS.map((q) => '<button type="button" data-qv="' + q[0] + '" aria-pressed="' + (q[0] === 'all') + '">' + q[1] + '</button>').join('') + '</div>' +
+      '<div class="filters" id="filters">' +
         '<label class="field"><span>Type</span><select class="select" id="sType"><option value="">All types</option>' + b.types.concat(['Certificate']).map((t) => '<option>' + h(t) + '</option>').join('') + '</select></label>' +
         '<label class="field"><span>Index subject</span><select class="select" id="sTag"><option value="">Any subject</option>' + (b.indexSubjects || []).map((t) => '<option>' + h(t) + '</option>').join('') + '</select></label>' +
         '<label class="field"><span>Status</span><select class="select" id="sStatus"><option value="">Any</option><option value="FILED">Filed</option><option value="RESERVED">Unfiled</option><option value="VOID">Void</option></select></label>' +
@@ -5979,30 +6135,36 @@ function renderRecords() {
       '<div class="cabinet"><div class="otabs" id="oTabs" role="group" aria-label="Office">' +
         [{ code: '', name: 'All offices' }].concat(b.offices).map((o) => '<button type="button" data-of="' + h(o.code) + '" title="' + h(o.name) + '" aria-pressed="' + (!o.code) + '" style="--oc:' + (o.code ? h(officeColor(o.code)) : 'var(--spine)') + '">' + h(o.code || 'All offices') + '</button>').join('') +
         '</div><select id="sOffice" hidden aria-hidden="true"><option value=""></option>' + b.offices.map((o) => '<option value="' + h(o.code) + '"></option>').join('') + '</select></div>' +
-      '<div class="rec-bar"><span class="rec-count"><span id="recTotal" class="hint"></span><button type="button" class="linkbtn" id="sClear" hidden>Clear search and filters</button></span><div class="seg sm" aria-label="Layout">' +
+      '<div class="rec-bar"><div class="rec-count"><span id="recTotal"></span><span id="fChips" class="fchips"></span><button type="button" class="linkbtn" id="sClear" hidden>Clear all</button></div><button type="button" class="linkbtn dense-btn" id="denseBtn" aria-pressed="' + !!store.get('dense', false) + '">Compact rows</button><div class="seg sm" aria-label="Layout">' +
         '<button type="button" data-lv="grid" aria-pressed="' + (S.recView === 'grid') + '" title="Thumbnails">' + icon('gridv') + '<span class="sr">Thumbnails</span></button>' +
         '<button type="button" data-lv="list" aria-pressed="' + (S.recView === 'list') + '" title="List">' + icon('list') + '<span class="sr">List</span></button></div></div>' +
       '<div id="ledger"></div>' +
       '<div class="pager" id="pager"></div>' +
     '</div>' +
-    '<div class="records" id="recReports" hidden></div>';
+    '<div class="records" id="recReports" hidden></div><div class="records" id="recPeople" hidden></div>';
   $('#sForm').addEventListener('submit', (e) => { e.preventDefault(); runSearch(0); });
   ['#sType', '#sStatus', '#sTag', '#sFrom', '#sTo'].forEach((s) => $(s).addEventListener('change', () => runSearch(0)));
   $('#oTabs').addEventListener('click', (e) => { const t = e.target.closest('[data-of]'); if (t) { $('#sOffice').value = t.dataset.of; runSearch(0); } });
   $('#filtBtn').onclick = (e) => { const on = $('#filters').classList.toggle('open'); e.currentTarget.setAttribute('aria-expanded', String(on)); };
+  $('#qViews').onclick = (e) => { const t = e.target.closest('[data-qv]'); if (t) { const p = qvPreset(t.dataset.qv); $('#sType').value = p.type; $('#sStatus').value = p.status; $('#sFrom').value = p.from; $('#sTo').value = p.to; $('#sTag').value = p.tag; runSearch(0); } };
+  $('#fChips').onclick = (e) => { const t = e.target.closest('[data-fx]'); if (t) { $('#' + t.dataset.fx).value = ''; runSearch(0); $('#sText').focus(); } };
+  $('#denseBtn').onclick = (e) => { const on = !store.get('dense', false); store.set('dense', on); e.currentTarget.setAttribute('aria-pressed', String(on)); $('#ledger').classList.toggle('dense', on); };
+  $('#ledger').classList.toggle('dense', !!store.get('dense', false)); $('#recDocs').dataset.layout = S.recView;
   $('#sClear').onclick = () => { ['#sText', '#sOffice', '#sType', '#sStatus', '#sTag', '#sFrom', '#sTo'].forEach((x) => { $(x).value = ''; }); runSearch(0); };
   let typeT = null;   // results follow the typing, after a short pause
   $('#sText').addEventListener('input', (e) => { clearTimeout(typeT); const n = e.target.value.trim().length; if (n === 0 || n >= 3) typeT = setTimeout(() => runSearch(0), 650); });
   $('#sForm').addEventListener('submit', () => clearTimeout(typeT));
   $$('[data-lv]', v).forEach((btn) => btn.addEventListener('click', () => {
-    S.recView = btn.dataset.lv; store.set('recView', S.recView);
+    S.recView = btn.dataset.lv; store.set('recView', S.recView); $('#recDocs').dataset.layout = S.recView;
     $$('[data-lv]', v).forEach((x) => x.setAttribute('aria-pressed', String(x === btn)));
     drawLedger();
   }));
   $$('[data-rt]', v).forEach((btn) => btn.addEventListener('click', () => {
     $$('[data-rt]', v).forEach((x) => x.setAttribute('aria-pressed', String(x === btn)));
-    const rep = btn.dataset.rt === 'reports';
-    $('#recDocs').hidden = rep; $('#recReports').hidden = !rep;
+    const rep = btn.dataset.rt === 'reports', ppl = btn.dataset.rt === 'people';
+    $('#recDocs').hidden = rep || ppl; $('#recReports').hidden = !rep; $('#recPeople').hidden = !ppl;
+    if (ppl) renderPeople();
+    if (!rep && !ppl && !S.records.loaded) runSearch(0);
     if (rep && !S.report) renderReports(srvYear());
   }));
 }
@@ -6017,16 +6179,193 @@ const PAGE_SIZE = 20;
 const SEARCH_CACHE = new Map();
 let searchSeq = 0;
 function searchKey(q) { return JSON.stringify([q.text, q.office, q.type, q.status, q.tag, q.from, q.to, q.offset, q.limit]); }
-function resultSig(r) { return r.total + '|' + r.items.map((d) => d.code + d.status + (d.revision || 0) + (d.thumb ? d.thumb.length : 0)).join(','); }
+function resultSig(r) { return r.total + '|' + r.items.map((d) => d.code + d.status + (d.bunch ? 'b' + d.bunch.count + d.bunch.voided : '') + (d.revision || 0) + (d.thumb ? d.thumb.length : 0)).join(','); }
+/* certificates made together are one entry; an older backend sends them one by one, so they are gathered here */
+function bunchItems(r) { return r.records != null ? r.items : bunchList(r.items, true); }
+function bunchList(items, part) {
+  const by = {}, out = [];
+  items.forEach((d) => { if (!d.batchId) return out.push(d); if (!by[d.batchId]) { by[d.batchId] = []; out.push(by[d.batchId]); } by[d.batchId].push(d); });
+  return out.map((x) => {
+    if (!Array.isArray(x)) return x;
+    if (x.length === 1) return x[0];
+    x.sort((a, b) => a.batchPage - b.batchPage);
+    const n = (st) => x.filter((d) => d.status === st).length;
+    return Object.assign({}, x.filter((d) => d.status !== 'VOID')[0] || x[0], { bunch: { count: x.length, part: part, first: x[0].code, last: x[x.length - 1].code, voided: n('VOID'), open: n('RESERVED'), scans: x.reduce((t, d) => t + d.scanCount, 0) } });
+  });
+}
+function codeSpan(b) { let i = 0; while (i < b.first.length && b.first[i] === b.last[i]) i++; while (i && /\d/.test(b.first[i - 1])) i--; if (+b.last.slice(i) - +b.first.slice(i) + 1 !== b.count) return b.first + ' and others'; return b.first + ' to ' + (b.last.slice(i) || b.last); }
+function bunchCount(b) { return b.part ? 'Bulk certificates' : b.count + ' certificates'; }
+function bunchChip(d) { const b = d.bunch; return b.open ? '<span class="chip RESERVED">' + (b.open === b.count ? 'Unfiled' : b.open + ' unfiled') + '</span>' : b.voided ? '<span class="chip VOID">' + (b.voided === b.count ? 'Void' : b.voided + ' void') + '</span>' : '<span class="chip FILED">Filed</span>'; }
+function bunchActs(d, i) {
+  return (d.pdfUrl ? '<button class="btn ghost sm" data-a="view" data-i="' + i + '" title="Open the PDF with all of them" aria-label="Open the PDF with all certificates">' + icon('ext') + '<span>PDF</span></button>' : '') +
+    '<button class="btn ghost sm" data-a="info" data-i="' + i + '" title="See everyone in this bunch" aria-label="See everyone in this bunch">' + icon('list') + '<span>People</span></button>';
+}
+/** Everyone in one bulk run: find a person, open their certificate, or open the PDF with all of them. */
+async function showBunch(d, keep, find) {
+  const st = keep || { text: find || '', items: [], total: 0 };
+  let next = null, seq = 0;
+  await openDialog({ title: d.subject, wide: true, noFocus: true, actions: false,
+    body: '<div class="bn" style="--oc:' + h(officeColor(d.officeCode)) + '"><div class="bn-top"><p><b id="bnN">' + h(bunchCount(d.bunch)) + '</b><span>' + h(d.officeName || d.officeCode) + ', ' + h(fmtDate(d.createdAt)) + (d.preparedBy ? ', prepared by ' + h(d.preparedBy) : '') + '</span></p><div class="bn-acts">' +
+      (d.pdfUrl ? '<button type="button" class="btn primary" data-bn="view">' + icon('ext') + 'Open PDF of all</button>' : '') + (S.adminToken ? '<button type="button" class="btn" data-bn="hours">' + icon('clock') + 'Hours rendered</button>' : '') + '</div></div>' +
+      (S.adminToken ? '<div class="bn-admin">' + (d.bunch.voided < d.bunch.count || d.bunch.part ? '<button type="button" class="btn sm" data-bn="void">' + icon('alert') + 'Void all</button>' : '') + (d.bunch.voided || d.bunch.part ? '<button type="button" class="btn sm" data-bn="restore">' + icon('check') + 'Restore all</button>' : '') + '<button type="button" class="btn sm danger-ghost" data-bn="delete">' + icon('trash') + 'Delete all</button></div>'
+        : '<p class="hint" style="margin:0">To void or delete the whole stack, unlock Admin first, then open it again.</p>') +
+      '<input class="input" id="bnQ" type="search" placeholder="Find a name or control number" aria-label="Find a person in this bunch" value="' + h(st.text) + '"><div class="bn-list" id="bnL" aria-live="polite"></div></div>',
+    onOpen: (dl) => {
+      const box = $('#bnL', dl), inp = $('#bnQ', dl);
+      const draw = (msg) => {
+        box.innerHTML = msg || st.items.map((x, i) => '<button type="button" class="bn-row" data-p="' + i + '"><b>' + h(x.recipient || x.subject) + '</b><span class="mono">' + h(x.code) + '</span><span>' + (x.hours != null ? h(fmtHours(x.hours)) : '') + '</span><span>' + x.scanCount + ' scan' + (x.scanCount === 1 ? '' : 's') + '</span><span class="chip ' + h(x.status) + '">' + statusLabel(x.status) + '</span></button>').join('') +
+          (st.items.length < st.total ? '<button type="button" class="btn bn-more" data-more>Show ' + Math.min(50, st.total - st.items.length) + ' more of ' + (st.total - st.items.length) + '</button>' : '') || '<p class="hint">No one in this bunch matches that.</p>';
+      };
+      const load = async (more) => {
+        const me = ++seq;
+        if (!more) draw('<div class="sk" style="height:46px"></div>'.repeat(4));
+        try {
+          const r = await userApi('searchDocuments', { batch: d.batchId, text: st.text, office: '', type: '', status: '', tag: '', from: '', to: '', offset: more ? st.items.length : 0, limit: 50 });
+          if (me !== seq) return;
+          st.items = more ? st.items.concat(r.items) : r.items; st.total = r.total;
+          if (r.records == null) st.items.sort((a, b) => a.batchPage - b.batchPage);
+          if (!st.text) { st.all = r.total; }
+          $('#bnN', dl).textContent = st.all ? st.all + ' certificates' : r.total + ' found';
+          draw();
+        } catch (e) { if (me === seq) draw('<p class="hint">' + h(errMsg(e)) + '</p>'); }
+      };
+      let t = 0;
+      inp.oninput = () => { clearTimeout(t); t = setTimeout(() => { st.text = inp.value.trim(); load(); }, 300); };
+      inp.onkeydown = (e) => { if (e.key === 'Enter') e.preventDefault(); };
+      box.onclick = (e) => { const p = e.target.closest('[data-p]'); if (p) { next = st.items[+p.dataset.p]; st.top = $('.dlg-body', dl).scrollTop; dl.close(); } else if (e.target.closest('[data-more]')) { e.target.closest('button').disabled = true; load(true); } };
+      $$('[data-bn]', dl).forEach((b) => { b.onclick = () => { if (b.dataset.bn === 'view') return openPdf(d.pdfUrl); next = b.dataset.bn; dl.close(); }; });
+      if (keep) { $('#bnN', dl).textContent = st.all ? st.all + ' certificates' : st.total + ' found'; draw(); setTimeout(() => { $('.dlg-body', dl).scrollTop = st.top || 0; }, 0); } else load();
+    } });
+  if (next === 'void' || next === 'restore' || next === 'delete') { if (!(await bunchAdmin(next, d))) return showBunch(d, st); return; }
+  if (next === 'hours') { const saved = await editHours(d.batchId); if (saved) { SEARCH_CACHE.clear(); if (S.view === 'records') runSearch(S.records.offset || 0); } return showBunch(d); }
+  if (next && !(await showRecord(next))) return showBunch(d, st);              // closing a person returns to the bunch
+}
+/** Admin: voids, restores or deletes every certificate of one bulk run. */
+async function bunchAdmin(what, d) {
+  let n = d.bunch.count;
+  try { n = (await userApi('searchDocuments', { batch: d.batchId, text: '', office: '', type: '', status: '', tag: '', from: '', to: '', offset: 0, limit: 1 })).total; } catch (e) { toast(errMsg(e), true); return false; }
+  const all = n + ' certificate' + (n === 1 ? '' : 's');
+  const cancel = '<button class="btn" value="cancel" formnovalidate>Cancel</button>';
+  const p = (t) => '<p style="margin:0;color:var(--ink-2)">' + t + '</p>';
+  const r = await openDialog(what === 'void' ? { title: 'Void all ' + all + '?',
+    body: p('Scanning any of their QR codes will show VOID. The records stay, and you can restore them later. The PDF file itself does not change, so do not hand out printed copies.') + '<label class="field"><span>Reason</span><input class="input" name="why" maxlength="300" placeholder="e.g. Wrong activity date"></label>',
+    actions: cancel + '<button class="btn stamp" value="ok">Void all</button>' }
+    : what === 'restore' ? { title: 'Restore this stack?', body: p('Every void certificate in this stack becomes valid again, including any that were voided one by one.'), actions: cancel + '<button class="btn primary" value="ok">Restore all</button>' }
+      : { title: 'Delete all ' + all + '?',
+        body: p('<b>' + h(d.subject) + '</b><br>The records and hours are removed for good. The PDF goes to the Drive trash, where you can recover it for 30 days. QR codes already printed will no longer show details.') +
+          '<label class="switch"><input type="checkbox" name="recycle" checked> Reuse these control numbers for the next documents of this office</label>' +
+          '<label class="field"><span>Type ' + n + ' to confirm</span><input class="input" name="sure" inputmode="numeric" autocomplete="off"></label>',
+        validate: (f) => (f.sure.value.trim() === String(n) ? '' : 'Type ' + n + ' to confirm that you want to delete all of them.'),
+        actions: cancel + '<button class="btn stamp" value="ok">Delete all</button>' });
+  if (!r) return false;
+  const b = busy(what === 'delete' ? 'Deleting ' + all : what === 'void' ? 'Voiding ' + all : 'Restoring the stack', ['Updating the records']);
+  try {
+    b.step(0);
+    const res = what === 'delete' ? await adminApi('adminDeleteBatch', d.batchId, !!r.data.recycle) : await adminApi('adminVoidBatch', d.batchId, String(r.data.why || '').trim(), what === 'restore');
+    b.close();
+    const k = what === 'delete' ? res.deleted : res.changed;
+    toast(k + ' certificate' + (k === 1 ? '' : 's') + (what === 'delete' ? ' deleted' + (res.recycled ? ', numbers will be reused' : '') : what === 'void' ? ' voided' : ' restored'));
+    SEARCH_CACHE.clear(); DOC_CACHE.clear(); S.records.loaded = false; S.report = null; if (S.home) S.home.at = 0;
+    if (S.view === 'records') runSearch(what === 'delete' ? 0 : S.records.offset || 0); else if (S.view === 'home') loadHome();
+    return true;
+  } catch (e) { b.close(); toast(errMsg(e), true); return false; }
+}
+
+/* ---------------- participants: all trainings of a person ---------------- */
+function openPeople(name) {
+  go('records');
+  $('[data-rt="people"]').click();
+  $('#ppQ').value = name || '';
+  if (name) searchPeople(); else $('#ppQ').focus();
+}
+function renderPeople() {
+  const box = $('#recPeople');
+  if ($('#ppQ')) return;
+  box.innerHTML = '<form class="searchbar" id="ppForm" role="search"><div class="search-wrap">' + icon('search') + '<input class="input" id="ppQ" type="search" autocomplete="off" placeholder="Name of the participant" aria-label="Name of the participant"></div><button class="btn primary">Find</button></form>' +
+    '<div class="pp" id="ppOut"><p class="hint">Type a name to see every training with a certificate filed here, and the total hours.</p></div>';
+  $('#ppForm').onsubmit = (e) => { e.preventDefault(); searchPeople(); };
+}
+let ppSeq = 0;
+async function searchPeople() {
+  const out = $('#ppOut'), text = $('#ppQ').value.trim(), me = ++ppSeq;
+  if (text.replace(/[^\p{L}\p{N}]/gu, '').length < 2) { out.innerHTML = '<p class="hint">Type at least two letters of the name.</p>'; return; }
+  out.innerHTML = '<div class="sk" style="height:46px"></div>'.repeat(4);
+  try {
+    const r = await userApi('getParticipants', text);
+    if (me !== ppSeq) return;
+    S.people = { list: r.people, total: r.total, on: r.people.length === 1 ? [r.people[0].key] : [], year: '' };
+    const w = text.toUpperCase().replace(/[^\p{L}\p{N}]+/gu, ' ').trim();
+    const exact = r.people.filter((x) => x.name.toUpperCase().replace(/[^\p{L}\p{N}]+/gu, ' ').trim() === w)[0];
+    if (exact) S.people.on = [exact.key];
+    drawPeople();
+  } catch (e) { if (me === ppSeq) out.innerHTML = '<div class="empty"><b>Could not search</b>' + h(errMsg(e)) + '</div>'; }
+}
+const sumHours = (items) => Math.round(items.reduce((t, x) => t + (x.hours != null ? Number(x.hours) : 0), 0) * 100) / 100;
+function personData() {
+  const P = S.people, on = P.list.filter((x) => P.on.indexOf(x.key) >= 0);
+  if (!on.length) return null;
+  const every = on.reduce((a, x) => a.concat(x.items), []).sort((a, b) => (a.createdAt < b.createdAt ? -1 : a.createdAt > b.createdAt ? 1 : a.code < b.code ? -1 : 1));
+  const years = Array.from(new Set(every.map((x) => String(x.createdAt).slice(0, 4)))).sort().reverse();
+  const items = P.year ? every.filter((x) => String(x.createdAt).slice(0, 4) === P.year) : every;
+  return { name: on.slice().sort((a, b) => b.items.length - a.items.length)[0].name, items: items, years: years, hours: sumHours(items), none: items.filter((x) => x.hours == null).length };
+}
+function drawPeople() {
+  const P = S.people, out = $('#ppOut');
+  if (!P.list.length) { out.innerHTML = '<div class="empty"><b>No participant found</b>Try only the last name. Void and unfiled certificates are not counted.</div>'; return; }
+  const p = personData();
+  const num = (n, w) => n + ' ' + w + (n === 1 ? '' : 's');
+  out.innerHTML = '<div class="pp-names" role="group" aria-label="Participants found">' + P.list.map((x) => '<label class="pp-n"><input type="checkbox" value="' + h(x.key) + '"' + (P.on.indexOf(x.key) >= 0 ? ' checked' : '') + '><span><b>' + h(x.name) + '</b><small>' + num(x.items.length, 'training') + ', ' + (x.items.some((i) => i.hours != null) ? h(fmtHours(sumHours(x.items))) : 'no hours recorded') + '</small></span></label>').join('') +
+      '<p class="hint">' + (P.total > P.list.length ? 'Showing the first ' + P.list.length + ' of ' + P.total + ' names. Type more of the name. ' : '') + (P.list.length > 1 ? 'If one person was typed in different ways, tick each spelling to combine them.' : '') + '</p></div>' +
+    (p ? '<section class="panel pp-page"><div class="pp-head"><div><h2>' + h(p.name) + '</h2><p>' + num(p.items.length, 'training') + (p.none === p.items.length ? ', no hours recorded' : ', <b>' + h(fmtHours(p.hours)) + '</b> in total') + (p.none && p.none < p.items.length ? ' (' + p.none + ' with no hours recorded)' : '') + '</p></div>' +
+        '<label class="field"><span>Year</span><select class="select" id="ppYear"><option value="">All years</option>' + p.years.map((y) => '<option' + (y === P.year ? ' selected' : '') + '>' + y + '</option>').join('') + '</select></label></div>' +
+        '<div class="rec-table" tabindex="0" role="region" aria-label="Trainings"><table class="pp-table"><thead><tr><th>Training or activity</th><th>Date issued</th><th>Control no.</th><th>Hours</th></tr></thead><tbody>' +
+        p.items.map((x) => '<tr><td>' + h(x.subject) + '</td><td>' + h(fmtDate(x.createdAt)) + '</td><td class="mono">' + h(x.code) + '</td><td>' + (x.hours != null ? h(x.hours) : 'Not recorded') + '</td></tr>').join('') +
+        '</tbody><tfoot><tr><th colspan="3">Total hours</th><td>' + h(p.hours) + '</td></tr></tfoot></table></div>' +
+        '<div class="rd-acts"><button type="button" class="btn primary" id="ppPrint">' + icon('print') + 'Print</button><button type="button" class="btn" id="ppDoc">' + icon('doc') + 'Make it an official document</button></div>' +
+        '<p class="hint" style="margin:0">Making it a document opens it in Create, so it can get its own control number and QR code.</p></section>'
+      : '<p class="hint pp-pick">Tick a name to see the trainings.</p>');
+  $$('.pp-n input', out).forEach((c) => { c.onchange = () => { P.on = $$('.pp-n input:checked', out).map((x) => x.value); P.year = ''; const k = c.value; drawPeople(); const again = $$('.pp-n input', out).filter((x) => x.value === k)[0]; if (again) again.focus(); }; });
+  if (!p) return;
+  $('#ppYear').onchange = (e) => { P.year = e.target.value; drawPeople(); $('#ppYear').focus(); };
+  $('#ppPrint').onclick = () => printPerson(p).catch((e) => toast(errMsg(e), true));
+  $('#ppDoc').onclick = () => {
+    const t = ['Certification', 'Certificate of Training'].concat(S.boot.types).filter((x) => S.boot.types.indexOf(x) >= 0)[0];
+    startDoc('');
+    if (t) $('#fType').value = t;
+    $('#fSubject').value = 'Record of trainings attended by ' + p.name;
+    newDocument(true, withOrient(personHtml(p), 'portrait'));
+  };
+}
+function personHtml(p) {
+  const td = (v, w, a, b) => '<td style="width:' + w + 'pt;text-align:' + a + ';padding:3pt 4pt;font-size:10pt">' + (b ? '<b>' + v + '</b>' : v) + '</td>';
+  const row = (c, b) => '<tr>' + td(c[0], 34, 'center', b) + td(c[1], 190, b ? 'center' : 'left', b) + td(c[2], 82, 'center', b) + td(c[3], 98, 'center', b) + td(c[4], 47, 'center', b) + '</tr>';
+  return '<p style="text-align:center"><b>RECORD OF TRAININGS ATTENDED</b></p><p><br></p><p>Name: <b>' + h(p.name) + '</b></p><p>As of: ' + h(longDate()) + '</p><p><br></p>' +
+    '<table class="grid"><tbody>' + row(['No.', 'Training or activity', 'Date issued', 'Control no.', 'Hours'], true) +
+    p.items.map((x, i) => row([i + 1, h(x.subject), h(fmtDate(x.createdAt)), '<span style="font-size:8.5pt">' + h(x.code) + '</span>', x.hours != null ? h(x.hours) : '&ndash;'])).join('') +
+    '<tr><td colspan="4" style="text-align:right;padding:3pt 4pt"><b>Total hours</b></td><td style="text-align:center;padding:3pt 4pt"><b>' + h(p.hours) + '</b></td></tr></tbody></table><p><br></p>' +
+    '<p style="font-size:9pt">Based on certificates issued through ' + h(S.boot.appName) + '. Void certificates are not included.' + (p.none ? ' A dash means no hours were recorded.' : '') + '</p>';
+}
+async function printPerson(p) {
+  const html = sanitizeHtml(withOrient(personHtml(p), 'portrait'));
+  await docFontsReady(null, html);
+  const sheets = paginate(html, { code: '' }).map((x) => x.cloneNode(true));
+  $('#stage').innerHTML = '';
+  sheets.forEach((x, i) => {                                // a plain printout: no control number and no QR code
+    $$('.ft-qr, .ft-code, .ft-page', x).forEach((e) => e.remove());
+    const n = document.createElement('div'); n.className = 'ft-page'; n.textContent = 'Page ' + (i + 1) + ' of ' + sheets.length; x.appendChild(n);
+  });
+  printSheets(sheets);
+}
 async function runSearch(offset) {
   const q = { text: $('#sText').value.trim(), office: $('#sOffice').value, type: $('#sType').value, status: $('#sStatus').value, tag: $('#sTag').value,
-    from: $('#sFrom').value, to: $('#sTo').value, offset: offset || 0, limit: PAGE_SIZE };
+    from: $('#sFrom').value, to: $('#sTo').value, offset: offset || 0, limit: PAGE_SIZE, group: true };
   const led = $('#ledger');
   $$('#oTabs [data-of]').forEach((t) => t.setAttribute('aria-pressed', String(t.dataset.of === q.office)));
+  drawFilterState(q);
   $('#sClear').hidden = !(q.text || q.office || q.type || q.status || q.tag || q.from || q.to);
   const key = searchKey(q), seq = ++searchSeq;
   const hit = SEARCH_CACHE.get(key);
-  const show = (r) => { S.records = { q: q, items: r.items, total: r.total, offset: q.offset, loaded: true, admin: !!S.adminToken }; drawLedger(); };
+  const show = (r) => { S.records = { q: q, items: bunchItems(r), total: r.total, records: r.records, shown: r.items.length, offset: q.offset, loaded: true, admin: !!S.adminToken }; drawLedger(); };
   if (hit) show(hit); else led.innerHTML = skeletonRows(S.recView === 'grid' ? 8 : 6, S.recView === 'grid');
   try {
     const r = await userApi('searchDocuments', q);
@@ -6072,15 +6411,47 @@ function prefetchDoc(d) {
   getDoc(d).catch(() => {});
 }
 function statusLabel(s) { return s === 'RESERVED' ? 'Unfiled' : s === 'FILED' ? 'Filed' : 'Void'; }
+function isCertRec(d) { return d.docType === 'Certificate' && !!d.recipient; }
 function recActions(d, i) {
-  const cert = d.docType === 'Certificate' && d.recipient;
-  return (d.status === 'FILED' ? '<button class="btn ghost sm" data-a="view" data-i="' + i + '" title="' + (cert ? 'Open the batch PDF' : 'Open PDF') + '">' + icon('ext') + '<span>PDF</span></button>' +
-      '<button class="btn ghost sm" data-a="print" data-i="' + i + '" title="Print">' + icon('print') + '<span>Print</span></button>' : '') +
-    (d.status === 'VOID' ? '<button class="btn ghost sm" data-a="print" data-i="' + i + '" title="Print with VOID stamp">' + icon('print') + '</button>' : '') +
-    (!cert && d.status !== 'VOID' ? '<button class="btn ghost sm" data-a="dup" data-i="' + i + '" title="Duplicate as a new document">' + icon('copy') + '</button>' : '') +
-    (!cert && d.status === 'FILED' && S.boot.allowRevisions ? '<button class="btn ghost sm" data-a="rev" data-i="' + i + '" title="Revise (same control number)">' + icon('edit') + '</button>' : '') +
-    (!cert && d.status === 'RESERVED' ? '<button class="btn sm" data-a="resume" data-i="' + i + '">' + icon('check') + (store.get('pending_' + d.code, null) ? 'Finish filing' : 'File') + '</button>' : '') +
-    (S.adminToken ? '<button class="btn ghost sm danger-ghost" data-a="del" data-i="' + i + '" title="Delete (admin)" aria-label="Delete ' + h(d.code) + '">' + icon('trash') + '</button>' : '');
+  const at = '" data-i="' + i + '"';
+  return (d.status === 'FILED' ? '<button class="btn ghost sm" data-a="view' + at + ' title="' + (isCertRec(d) ? 'Open the batch PDF' : 'Open the PDF') + '">' + icon('ext') + '<span>PDF</span></button>' : '') +
+    (d.status === 'FILED' ? '<button class="btn ghost sm" data-a="print' + at + ' title="Print">' + icon('print') + '<span>Print</span></button>' : '') +
+    (d.status === 'VOID' ? '<button class="btn ghost sm" data-a="info' + at + '>' + icon('list') + '<span>Details</span></button>' : '') +
+    (!isCertRec(d) && d.status === 'RESERVED' ? '<button class="btn sm" data-a="resume' + at + '>' + icon('check') + '<span>' + (store.get('pending_' + d.code, null) ? 'Finish filing' : 'File') + '</span></button>' : '') +
+    '<button class="btn ghost sm more" data-a="more' + at + ' aria-haspopup="menu" title="More actions" aria-label="More actions for ' + h(d.code) + '">' + icon('more') + '</button>';
+}
+/** Everything else that can be done with a record, in words. Delete is last and set apart. */
+function recMenu(d) {
+  const cert = isCertRec(d), filed = d.status === 'FILED';
+  return [['info', 'list', 'Details'], filed && ['link', 'link', 'Copy QR link'], cert && ['people', 'award', 'All trainings of this person'],
+    d.status === 'VOID' && ['print', 'print', 'Print with VOID stamp'], !cert && d.status !== 'VOID' && ['dup', 'copy', 'Duplicate as new'],
+    !cert && filed && S.boot.allowRevisions && ['rev', 'edit', 'Revise, same number'], !cert && filed && ['tpl', 'doc', 'Save as template'],
+    S.adminToken && ['del', 'trash', 'Delete ' + d.code, 1]].filter(Boolean);
+}
+let menuOff = null;
+function openMenu(btn, items, run) {
+  if (menuOff) menuOff();
+  const m = document.createElement('div');
+  m.className = 'menu'; m.setAttribute('role', 'menu');
+  m.innerHTML = items.map((x) => '<button type="button" role="menuitem" tabindex="-1" data-m="' + x[0] + '"' + (x[3] ? ' class="danger"' : '') + '>' + icon(x[1]) + h(x[2]) + '</button>').join('');
+  document.body.appendChild(m);
+  const r = btn.getBoundingClientRect(), w = m.offsetWidth, ht = m.offsetHeight, foot = innerWidth <= 860 ? 68 : 8;
+  m.style.left = Math.max(8, Math.min(innerWidth - w - 8, r.right - w)) + 'px';
+  m.style.top = Math.max(8, r.bottom + ht + foot > innerHeight ? r.top - ht - 4 : r.bottom + 4) + 'px';
+  btn.setAttribute('aria-expanded', 'true');
+  const all = $$('button', m);
+  const off = (back) => { m.remove(); btn.setAttribute('aria-expanded', 'false'); document.removeEventListener('pointerdown', out, true); removeEventListener('scroll', gone, true); removeEventListener('resize', gone); menuOff = null; if (back === true) btn.focus(); };
+  const out = (e) => { if (!m.contains(e.target)) off(); }, w0 = innerWidth, gone = (e) => { if (e.type === 'resize' ? innerWidth !== w0 : !m.contains(e.target) && Math.abs(btn.getBoundingClientRect().top - r.top) > 40) off(); };
+  menuOff = off;
+  document.addEventListener('pointerdown', out, true); addEventListener('scroll', gone, true); addEventListener('resize', gone);
+  m.onkeydown = (e) => {
+    const i = all.indexOf(document.activeElement);
+    if (e.key === 'Escape') { e.preventDefault(); e.stopPropagation(); off(true); } else if (e.key === 'Tab') off(true);
+    else if (e.key === 'ArrowDown') { e.preventDefault(); all[(i + 1) % all.length].focus(); } else if (e.key === 'ArrowUp') { e.preventDefault(); all[(i - 1 + all.length) % all.length].focus(); }
+    else if (e.key === 'Home') { e.preventDefault(); all[0].focus(); } else if (e.key === 'End') { e.preventDefault(); all[all.length - 1].focus(); }
+  };
+  m.onclick = (e) => { const x = e.target.closest('[data-m]'); if (x) { off(true); run(x.dataset.m); } };
+  all[0].focus({ preventScroll: true });
 }
 function thumbHtml(d) {
   return safeImg(d.thumb) ? '<img src="' + h(safeImg(d.thumb)) + '" alt="" loading="lazy" decoding="async">' : '<span class="mini' + (d.docType === 'Certificate' && d.recipient ? ' land' : '') + '"><i></i><b>' + h(d.docType) + '</b><u></u><u></u><u></u><u></u></span>';
@@ -6088,7 +6459,8 @@ function thumbHtml(d) {
 function drawLedger() {
   const R = S.records, led = $('#ledger');
   if (!led || !R.loaded) return;
-  $('#recTotal').textContent = R.total ? R.total + ' record' + (R.total === 1 ? '' : 's') : '';
+  const all = R.records || R.total;
+  $('#recTotal').innerHTML = all ? all + ' record' + (all === 1 ? '' : 's') + (R.records > R.total ? '<small>, bulk certificates bunched</small>' : '') : '';
   if (!R.items.length) {
     led.innerHTML = '<div class="empty"><svg class="empty-art" viewBox="0 0 120 84" aria-hidden="true"><path class="ea-back" d="M6 14a6 6 0 0 1 6-6h28l8 9h60a6 6 0 0 1 6 6v49a6 6 0 0 1-6 6H12a6 6 0 0 1-6-6z"/><path class="ea-page" d="M24 22h72v40H24z"/><path class="ea-line" d="M33 31h34M33 38h48"/><path class="ea-front" d="M6 40h108v32a6 6 0 0 1-6 6H12a6 6 0 0 1-6-6z"/></svg><b>No documents found</b>' + (R.q.text || R.q.office || R.q.type || R.q.tag ? 'Try a shorter search or clear the filters.' : 'Documents and certificates you file will be listed here.') + '</div>';
     $('#pager').innerHTML = '';
@@ -6102,31 +6474,31 @@ function drawLedger() {
       const div = m && m !== month ? '<h2 class="rmonth">' + h(m) + '</h2>' : '';
       if (m) month = m;
       return div +
-      '<article class="rcard" data-off="' + h(d.officeCode) + '" style="--oc:' + h(officeColor(d.officeCode)) + '">' +
-        '<button type="button" class="rthumb" data-a="info" data-i="' + i + '" aria-label="Details of ' + h(d.code) + '">' + thumbHtml(d) + (d.status === 'VOID' ? '<span class="thumb-void">VOID</span>' : '') + '</button>' +
-        '<div class="rbody"><div class="code">' + h(d.code) + '</div>' +
-        '<div class="subj">' + h(d.recipient ? d.recipient : d.subject) + '</div>' +
-        (d.recipient ? '<div class="meta">' + h(d.subject) + '</div>' : '') +
-        '<div class="meta">' + h(d.docType) + ', ' + h(fmtDate(d.createdAt)) + '</div>' +
-        '<div class="rfoot"><span class="chip ' + h(d.status) + '">' + statusLabel(d.status) + '</span><span class="acts">' + recActions(d, i) + '</span></div></div></article>'; }).join('') + '</div>';
+      '<article class="rcard' + (d.bunch ? ' bunch' : '') + '" data-off="' + h(d.officeCode) + '" style="--oc:' + h(officeColor(d.officeCode)) + '">' +
+        '<button type="button" class="rthumb" data-a="info" data-i="' + i + '" aria-label="' + (d.bunch ? 'See everyone in ' + h(d.subject) : 'Details of ' + h(d.code)) + '">' + (d.bunch ? '<span class="pile">' + thumbHtml(d) + '</span><span class="pile-n">' + (d.bunch.part ? 'Bulk' : d.bunch.count) + '</span>' : thumbHtml(d)) + (d.status === 'VOID' ? '<span class="thumb-void">VOID</span>' : '') + '</button>' +
+        '<div class="rbody"><div class="code"' + (d.bunch ? ' title="' + h(codeSpan(d.bunch)) + '"' : '') + '>' + h(d.bunch && !d.bunch.part ? codeSpan(d.bunch) : d.code) + '</div>' +
+        '<div class="subj">' + h(d.recipient && !d.bunch ? d.recipient : d.subject) + '</div>' +
+        (d.recipient && !d.bunch ? '<div class="meta">' + h(d.subject) + '</div>' : '') +
+        '<div class="meta">' + h(d.bunch ? bunchCount(d.bunch) : d.docType) + ', ' + h(fmtDate(d.createdAt)) + '</div>' +
+        '<div class="rfoot">' + (d.bunch ? bunchChip(d) : '<span class="chip ' + h(d.status) + '">' + statusLabel(d.status) + '</span>') + '<span class="acts">' + (d.bunch ? bunchActs(d, i) : recActions(d, i)) + '</span></div></div></article>'; }).join('') + '</div>';
   } else {
     led.innerHTML = '<div class="ledger"><div class="ledger-head"><span></span><span>Control no.</span><span>Subject</span><span>Office · Type</span><span>Status</span><span>Scans</span><span style="text-align:right">Actions</span></div>' +
       R.items.map((d, i) =>
         '<div class="lrow" style="--oc:' + h(officeColor(d.officeCode)) + '">' +
           '<div class="c-thumb">' + thumbHtml(d) + '</div>' +
           '<div class="c-code"><div class="code">' + h(d.code) + '</div><div class="meta">' + h(fmtDate(d.createdAt)) + '</div></div>' +
-          '<div class="c-subj"><button type="button" class="subj" data-a="info" data-i="' + i + '">' + h(d.recipient ? d.recipient + ' — ' + d.subject : d.subject) + '</button><div class="meta">' + h(d.preparedBy || '—') + (d.revision ? ' · rev. ' + d.revision : '') + (d.tags ? ' · ' + h(d.tags) : '') + '</div></div>' +
+          '<div class="c-subj"><button type="button" class="subj" data-a="info" data-i="' + i + '">' + h(d.recipient && !d.bunch ? d.recipient + ' — ' + d.subject : d.subject) + '</button><div class="meta">' + (d.bunch ? '<b>' + h(bunchCount(d.bunch)) + '</b>, ' : '') + h(d.preparedBy || '—') + (d.revision ? ' · rev. ' + d.revision : '') + (d.tags ? ' · ' + h(d.tags) : '') + '</div></div>' +
           '<div class="c-office">' + h(d.officeCode) + ' · ' + h(d.docType) + '</div>' +
-          '<div class="c-status"><span class="chip ' + h(d.status) + '">' + statusLabel(d.status) + '</span></div>' +
-          '<div class="c-scans scans" title="QR scans">' + d.scanCount + '</div>' +
-          '<div class="acts">' + recActions(d, i) + '</div></div>').join('') + '</div>';
+          '<div class="c-status">' + (d.bunch ? bunchChip(d) : '<span class="chip ' + h(d.status) + '">' + statusLabel(d.status) + '</span>') + '</div>' +
+          '<div class="c-scans scans" title="QR scans">' + (d.bunch ? d.bunch.scans : d.scanCount) + '</div>' +
+          '<div class="acts">' + (d.bunch ? bunchActs(d, i) : recActions(d, i)) + '</div></div>').join('') + '</div>';
   }
-  $$('.rthumb img', led).forEach((im) => { const fit = () => im.parentNode.classList.toggle('land', im.naturalWidth > im.naturalHeight); if (im.complete) fit(); else im.addEventListener('load', fit, { once: true }); });
-  $$('[data-a]', led).forEach((b) => b.addEventListener('click', () => recordAction(b.dataset.a, R.items[+b.dataset.i])));
+  $$('.rthumb img', led).forEach((im) => { const fit = () => im.closest('.rthumb').classList.toggle('land', im.naturalWidth > im.naturalHeight); if (im.complete) fit(); else im.addEventListener('load', fit, { once: true }); });
+  $$('[data-a]', led).forEach((b) => b.addEventListener('click', () => { const d = R.items[+b.dataset.i]; if (b.dataset.a === 'more') openMenu(b, recMenu(d), (a) => recordAction(a, d)); else recordAction(b.dataset.a, d); }));
   // start loading a document as soon as the pointer or a finger reaches it, so opening it is immediate
   const warm = (e) => { const t = e.target.closest && e.target.closest('[data-i]'); if (t) prefetchDoc(R.items[+t.dataset.i]); };
   led.onpointerover = warm; led.onfocusin = warm; led.ontouchstart = warm;
-  const end = Math.min(R.total, R.offset + R.items.length);
+  const end = Math.min(R.total, R.offset + (R.shown || R.items.length));
   $('#pager').innerHTML = '<span>' + (R.offset + 1) + '–' + end + ' of ' + R.total + '</span><span style="display:flex;gap:8px">' +
     (R.offset > 0 ? '<button class="btn sm" id="pPrev">Newer</button>' : '') + (end < R.total ? '<button class="btn sm" id="pNext">Older</button>' : '') + '</span>';
   if ($('#pPrev')) $('#pPrev').onclick = () => runSearch(Math.max(0, R.offset - PAGE_SIZE));
@@ -6158,15 +6530,15 @@ async function showRecord(d) {
         tr('Date', h(fmtDate(d.createdAt))) + tr('Pages', cert ? '' : h(d.pages || '')) + tr('Revision', d.revision ? h(d.revision) : '') + tr('Index subjects', h((d.tags || '').split(/\s*,\s*/).filter(Boolean).join(', '))) +
         tr('QR scans', h(d.scanCount) + (d.lastScanAt ? ', last on ' + h(fmtDate(d.lastScanAt, true)) : '')) + tr('Remarks', h(d.remarks)) + '</table>' +
       '<div class="rd-acts">' + (filed ? act('view', 'ext', 'Open PDF', 'primary') + act('print', 'print', 'Print') : '') + (open && !cert ? act('resume', 'check', 'File this document', 'primary') : '') + (d.status === 'VOID' ? act('print', 'print', 'Print with VOID stamp') : '') +
-        (filed ? act('link', 'link', 'Copy QR link') : '') + (!cert && d.status !== 'VOID' ? act('dup', 'copy', 'Duplicate') : '') + (!cert && filed && S.boot.allowRevisions ? act('rev', 'edit', 'Revise') : '') + '</div></div></div>',
+        (filed ? act('link', 'link', 'Copy QR link') : '') + (!cert && d.status !== 'VOID' ? act('dup', 'copy', 'Duplicate') + act('tpl', 'doc', 'Save as template') : '') + (cert ? act('people', 'award', 'All trainings') : '') + (!cert && filed && S.boot.allowRevisions ? act('rev', 'edit', 'Revise') : '') + '</div></div></div>',
     onOpen: (dl) => $$('[data-go]', dl).forEach((b) => { b.onclick = () => { next = b.dataset.go; dl.close(); }; }) });
-  if (next === 'link') {
-    const full = await getDoc(d);
-    try { await navigator.clipboard.writeText(full.verifyUrl || verifyUrlFor(d.code)); toast('QR link copied'); } catch (e) { toast('This browser blocked copying. Open the PDF and scan its QR code instead.', true); }
-  } else if (next) recordAction(next, d);
+  if (!next) return false;
+  recordAction(next, d);
+  return true;
 }
 async function recordAction(a, d) {
   try {
+    if (a === 'info' && d.bunch) { const t = ((S.records.q || {}).text || '').toLowerCase(); return showBunch(d, null, t && (d.subject + ' ' + d.preparedBy + ' ' + d.officeName + ' ' + d.docType + ' ' + d.tags).toLowerCase().indexOf(t) < 0 ? t : ''); }
     if (a === 'info') return showRecord(d);
     if (a === 'view') return openPdf(d.pdfUrl);
     if (a === 'del') { if (await deleteRecord(d.code)) runSearch(S.records.offset || 0); return; }
@@ -6174,6 +6546,17 @@ async function recordAction(a, d) {
       const b = busy('Preparing ' + d.code, ['Loading document', 'Laying out pages']);
       try { b.step(0); const full = await getDoc(d); b.step(1); b.close(); await printRecord(Object.assign({}, full)); } catch (e) { b.close(); throw e; }
       return;
+    }
+    if (a === 'people') return openPeople(d.recipient);
+    if (a === 'link') {
+      const full = await getDoc(d);
+      try { await navigator.clipboard.writeText(full.verifyUrl || verifyUrlFor(d.code)); toast('QR link copied'); } catch (e) { toast('This browser blocked copying. Open the PDF and scan its QR code instead.', true); }
+      return;
+    }
+    if (a === 'tpl') {
+      const full = await getDoc(d);
+      if (!full.html) return toast('This record has no editable copy, so it cannot become a template.', true);
+      return saveAsTemplate({ html: full.html, type: d.docType, subject: d.subject, day: d.createdAt ? new Date(d.createdAt) : null });
     }
     if (a === 'dup' || a === 'rev') {
       if (!(await guardEditor())) return;
@@ -6240,6 +6623,12 @@ function monthColumns(offices, tot) {
       offices.filter((o) => o.m[i]).map((o) => '<i style="flex:' + o.m[i] + ';background:' + h(o.color) + '" title="' + h(o.code + ', ' + m + ': ' + o.m[i]) + '"></i>').join('') + '</div></div>').join('') + '</div>' +
     '<div class="mc-x">' + MONTHS.map((m) => '<span>' + m + '</span>').join('') + '</div></div>';
 }
+function reportFinding(r, issued, monthTot) {
+  const LONG = ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December'];
+  const top = Math.max(...monthTot), m = monthTot.indexOf(top), o = r.offices.slice().sort((a, b) => b.total - a.total)[0];
+  const t = Object.keys(r.byType).sort((a, b) => r.byType[b] - r.byType[a])[0];
+  return 'Busiest month: <b>' + LONG[m] + '</b>, with ' + top + '. Most active office: <b>' + h(o.code) + '</b>, with ' + o.total + '.' + (t ? ' Most common type: <b>' + h(t) + '</b>, ' + r.byType[t] + ' of ' + issued + '.' : '');
+}
 function drawReport() {
   const r = S.report, box = $('#recReports');
   const years = Array.from(new Set([String(srvYear())].concat(r.years || []))).sort().reverse();
@@ -6249,9 +6638,10 @@ function drawReport() {
   const st = r.byStatus || {};
   const offices = r.offices.filter((o) => o.total || S.boot.offices.some((x) => x.code === o.code));
   box.innerHTML = '<div class="panel">' +
-    '<div class="rep-head"><h2>Issuance report</h2><label class="field" style="min-width:120px"><span>Year</span><select class="select" id="repYear">' + years.map((y) => '<option' + (y === r.year ? ' selected' : '') + '>' + y + '</option>').join('') + '</select></label>' +
+    '<div class="rep-head"><h2><b>' + issued + '</b> document' + (issued === 1 ? '' : 's') + ' issued in ' + h(r.year) + '</h2><label class="field rep-year"><span>Year</span><select class="select" id="repYear">' + years.map((y) => '<option' + (y === r.year ? ' selected' : '') + '>' + y + '</option>').join('') + '</select></label>' +
       '<div style="display:flex;gap:8px;flex-wrap:wrap;margin-left:auto"><button class="btn primary" id="repXlsx">' + icon('download') + 'Export to Excel</button>' + (LIVE ? '<button class="btn" id="repDrive">' + icon('folder') + 'Save to Drive</button>' : '') + '</div></div>' +
-    '<div class="stats">' + [['Issued', issued], ['Filed', st.FILED || 0], ['Certificates', r.certificates], ['Unfiled', st.RESERVED || 0], ['Void', st.VOID || 0], ['QR scans', r.scans]].map((x) => '<div class="stat"><b>' + x[1] + '</b><span>' + x[0] + '</span></div>').join('') + '</div>' +
+    (issued ? '<p class="finding">' + reportFinding(r, issued, monthTot) + '</p>' : '<p class="finding">Nothing was issued in ' + h(r.year) + ' yet.</p>') +
+    '<div class="facts"><button type="button" data-qv="open"' + (st.RESERVED ? '' : ' disabled') + '><b>' + (st.RESERVED || 0) + '</b> still unfiled</button><button type="button" data-qv="void"' + (st.VOID ? '' : ' disabled') + '><b>' + (st.VOID || 0) + '</b> void</button><span><b>' + r.certificates + '</b> certificates</span><span><b>' + r.scans + '</b> QR scans</span></div>' +
     '<h3>Monthly issuance by office</h3>' + monthColumns(offices, monthTot) +
     '<div class="matrix-wrap"><table class="matrix"><thead><tr><th>Office</th>' + MONTHS.map((m) => '<th>' + m + '</th>').join('') + '<th>Total</th></tr></thead><tbody>' +
       offices.map((o) => '<tr><th><span class="dot" style="background:' + h(o.color) + '"></span>' + h(o.code) + '<small>' + h(o.name) + '</small></th>' +
@@ -6260,6 +6650,7 @@ function drawReport() {
       '</tbody><tfoot><tr><th>All offices</th>' + monthTot.map((n) => '<td>' + n + '</td>').join('') + '<td class="tot">' + issued + '</td></tr></tfoot></table></div>' +
     '<div class="split2"><div><h3>By document type</h3>' + bars(r.byType) + '</div><div><h3>Perpetual Index subjects</h3>' + bars(r.tags, 0, 'var(--manila)') + '</div></div>' +
     '<p class="hint" style="margin:0">Voided documents are left out of the issuance counts. Generated ' + h(fmtDate(r.generatedAt, true)) + '.</p></div>';
+  $$('.facts [data-qv]', box).forEach((b) => { b.onclick = () => { openQuickView(b.dataset.qv); $('#sFrom').value = r.year + '-01-01'; $('#sTo').value = r.year + '-12-31'; runSearch(0); }; });
   $('#repYear').onchange = (e) => renderReports(e.target.value);
   $('#repXlsx').onclick = () => exportReport(false);
   if ($('#repDrive')) $('#repDrive').onclick = () => exportReport(true);
@@ -7389,6 +7780,36 @@ const Mock = (function () {
       delete mem.thumbs[code]; delete db.sources[code]; setHrs('C:' + code, null); audit(recycle ? 'DELETE_RECYCLE' : 'DELETE', code + ' — ' + d.subject); save();
       return { code: code, deleted: true, recycled: !!recycle };
     },
+    listDocTemplates(c) { reqUser(c); return (db.docTpls || []).map((t) => ({ id: t.id, name: t.name, docType: t.docType, orient: t.orient, updated: t.updated })).sort((a, b) => (a.name.toLowerCase() < b.name.toLowerCase() ? -1 : 1)); },
+    getDocTemplate(id, c) { reqUser(c); const t = (db.docTpls || []).filter((x) => x.id === id)[0]; if (!t) throw new Error('That template no longer exists.'); return t; },
+    saveDocTemplate(t, c) { reqUser(c); db.docTpls = (db.docTpls || []).filter((x) => x.name !== t.name).concat([Object.assign({ id: tok(), updated: now().toISOString() }, t)]); save(); return fns.listDocTemplates(c); },
+    deleteDocTemplate(id, c) { reqUser(c); db.docTpls = (db.docTpls || []).filter((x) => x.id !== id); save(); return fns.listDocTemplates(c); },
+    getParticipants(text, c) {
+      reqUser(c);
+      const words = (v) => String(v || '').normalize('NFD').replace(/[\u0300-\u036f]/g, '').toUpperCase().replace(/[^A-Z0-9]+/g, ' ').trim().split(' ').filter(String);
+      const want = words(text), by = {};
+      db.docs.forEach((d) => {
+        if (!d.batchId || !d.recipient || d.status !== 'FILED') return;
+        const w = words(d.recipient);
+        if (!want.every((x) => w.some((k) => k.indexOf(x) === 0))) return;
+        const key = w.slice().sort().join(' '), p = by[key] || (by[key] = { key: key, name: d.recipient, items: [] });
+        p.items.push({ code: d.code, officeCode: d.officeCode, subject: d.subject, createdAt: d.createdAt, hours: hoursOf(d) });
+      });
+      const all = Object.keys(by).map((k) => by[k]).sort((a, b) => (a.name.toUpperCase() < b.name.toUpperCase() ? -1 : 1));
+      return { total: all.length, people: all.slice(0, 40) };
+    },
+    adminVoidBatch(t, batchId, why, restore) {
+      reqAdmin(t); let n = 0;
+      db.docs.forEach((d) => { if (d.batchId !== batchId || (d.status === 'VOID') !== !!restore) return; d.status = restore ? 'FILED' : 'VOID'; d.remarks = restore ? '' : why || 'Voided by administrator'; n++; });
+      audit(restore ? 'RESTORE_BATCH' : 'VOID_BATCH', batchId); save(); return { batchId: batchId, changed: n };
+    },
+    adminDeleteBatch(t, batchId, recycle) {
+      reqAdmin(t);
+      const codes = db.docs.filter((d) => d.batchId === batchId).map((d) => d.code);
+      if (!codes.length) throw new Error('Certificate batch not found.');
+      codes.forEach((c) => fns.adminDeleteDocument(t, c, recycle)); setHrs('B:' + batchId, null); save();
+      return { batchId: batchId, deleted: codes.length, recycled: !!recycle };
+    },
     adminGetHours(t, batchId) {
       reqAdmin(t);
       const people = db.docs.filter((d) => d.batchId === batchId).sort((a, b) => (a.code < b.code ? -1 : 1));
@@ -7408,12 +7829,14 @@ const Mock = (function () {
     },
     _search(q) {
       const t = (q.text || '').toLowerCase(), tag = (q.tag || '').toUpperCase();
-      let l = db.docs.filter((d) => (!q.office || d.officeCode === q.office) && (!q.type || d.docType === q.type) && (!q.status || d.status === q.status) &&
+      let l = db.docs.filter((d) => (!q.office || d.officeCode === q.office) && (!q.type || d.docType === q.type) && (!q.status || d.status === q.status) && (!q.batch || d.batchId === q.batch) &&
         (!tag || lines(d.tags).map((x) => x.toUpperCase()).indexOf(tag) >= 0) &&
         (!q.from || d.createdAt.slice(0, 10) >= q.from) && (!q.to || d.createdAt.slice(0, 10) <= q.to) &&
         (!t || (d.code + ' ' + d.subject + ' ' + d.preparedBy + ' ' + d.officeName + ' ' + d.docType + ' ' + d.recipient + ' ' + d.tags).toLowerCase().indexOf(t) >= 0));
       l = l.slice().sort((a, b) => (a.createdAt < b.createdAt ? 1 : a.createdAt > b.createdAt ? -1 : (a.code < b.code ? 1 : -1)));
-      return { total: l.length, items: l.slice(q.offset || 0, (q.offset || 0) + Math.min(50, q.limit || 20)).map(docOut) };
+      const n = l.length;
+      if (q.batch) l.sort((a, b) => a.batchPage - b.batchPage); else if (q.group) l = bunchList(l, false);
+      return { total: l.length, records: n, items: l.slice(q.offset || 0, (q.offset || 0) + Math.min(50, q.limit || 20)).map(docOut) };
     },
     getReport(year, c) {
       reqUser(c);
@@ -7582,11 +8005,12 @@ function showKeys() {
 }
 /* ---------------- find anything (Ctrl+K) ---------------- */
 async function openFinder() {
-  const cmds = [['Home', 'home', () => go('home')], ['New document', 'plus', () => startDoc('')], ['Make certificates', 'award', () => go('certs')], ['Records', 'search', () => go('records')],
+  const cmds = docTpls().map((t) => ['Template: ' + t.name, 'doc', () => openTemplate(t.id)]).concat([['Save this document as a template', 'doc', () => { go('create'); saveAsTemplate({ html: withOrient(editorHtml(editorBody()), S.orient), type: $('#fType').value, subject: $('#fSubject').value }); }], ['Participant trainings and hours', 'award', () => openPeople('')]]);
+  cmds.unshift(...[['Home', 'home', () => go('home')], ['New document', 'plus', () => startDoc('')], ['Make certificates', 'award', () => go('certs')], ['Records', 'search', () => go('records')],
     ['Issuance report', 'chart', () => { go('records'); $('[data-rt="reports"]').click(); }], ['Verify a document', 'shield', () => go('verify')], ['Scan a QR code', 'camera', () => { go('verify'); $('#vScan').click(); }],
     ['Saved drafts', 'doc', () => { go('create'); showDrafts(); }]]
     .concat(ADMIN_TABS.map((t) => ['Admin: ' + t[1], t[2], () => { if (S.admin) S.admin.tab = t[0]; go('admin'); const b = $('#subnav [data-t="' + t[0] + '"]'); if (b) b.click(); }]))
-    .concat([['Change theme', 'moon', cycleTheme], ['Take the tour', 'eye', startTour], ['Keyboard shortcuts', 'key', showKeys], ['Install the app', 'install', showInstall], ['Privacy notice', 'lock', () => showPrivacy(false)]]);
+    .concat([['Change theme', 'moon', cycleTheme], ['Take the tour', 'eye', startTour], ['Keyboard shortcuts', 'key', showKeys], ['Install the app', 'install', showInstall], ['Privacy notice', 'lock', () => showPrivacy(false)]]));
   let list = [], at = 0, run = null, seq = 0, t = null;
   await openDialog({ title: 'Find anything', actions: false,
     body: '<div class="search-wrap">' + icon('search') + '<input class="input" id="fdQ" type="text" autocomplete="off" spellcheck="false" placeholder="A control number, a name, a subject, or a screen" role="combobox" aria-expanded="true" aria-controls="fdList" aria-label="Find anything"></div><div id="fdList" class="fd-list" role="listbox" aria-label="Results"></div>',
